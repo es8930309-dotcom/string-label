@@ -617,13 +617,17 @@ summary .pill { margin-left: 6px; }
   }
 
   // records that failed to upload are kept and retried
+  let lastUploadError = "";
   async function flushOutbox() {
     if (!cloudOn()) return 0;
     const box = store.get("outbox", []);
-    const left = [];
-    for (const item of box) {
-      try { await api("create", item); } catch (e) { left.push(item); }
+    let i = 0;
+    lastUploadError = "";
+    for (; i < box.length; i++) {
+      try { await api("create", box[i]); }
+      catch (e) { lastUploadError = e.message; break; } // same error would repeat, stop here
     }
+    const left = box.slice(i);
     store.set("outbox", left);
     return left.length;
   }
@@ -632,7 +636,7 @@ summary .pill { margin-left: 6px; }
     const box = store.get("outbox", []); box.push(rec); store.set("outbox", box);
     const left = await flushOutbox();
     loadOrders();
-    return left ? `，但有 ${left} 筆紀錄還沒上傳到試算表（下次會自動重試）` : "，已建立穿線紀錄";
+    return left ? `，但有 ${left} 筆紀錄還沒上傳到試算表。原因：${lastUploadError}。請到「設定 → 雲端紀錄」按「測試連線」` : "，已建立穿線紀錄";
   }
 
   let ordersLoading = false;
@@ -838,7 +842,14 @@ summary .pill { margin-left: 6px; }
   $("apiUrl").addEventListener("change", saveApi); $("apiKey").addEventListener("change", saveApi);
   $("apiTest").onclick = async () => {
     saveApi(); $("apiResult").textContent = "測試中…";
-    try { const j = await api("ping"); $("apiResult").textContent = `連線成功：${j.shop}`; loadOrders(); }
+    try {
+      const j = await api("ping");
+      const before = store.get("outbox", []).length;
+      const left = await flushOutbox();
+      $("apiResult").textContent = `連線成功：${j.shop}` +
+        (before ? (left ? `。還有 ${left} 筆沒上傳：${lastUploadError}` : `。已補傳 ${before} 筆紀錄到試算表`) : "");
+      loadOrders();
+    }
     catch (e) { $("apiResult").textContent = "連線失敗：" + e.message; }
   };
   $("ordersRefresh").onclick = loadOrders;

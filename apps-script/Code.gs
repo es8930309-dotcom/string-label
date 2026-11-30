@@ -457,8 +457,10 @@ function createRecord(b) {
   });
   const last = t.sh.getLastRow();
   t.sh.getRange(last, t.h.indexOf('狀態') + 1).setDataValidation(statusRule());
-  const box = t.sh.getRange(last, t.h.indexOf('完成') + 1);
-  box.clearFormat(); box.insertCheckboxes();
+  if (t.h.indexOf('完成') >= 0) { // column is added by setup()
+    const box = t.sh.getRange(last, t.h.indexOf('完成') + 1);
+    box.clearFormat(); box.insertCheckboxes();
+  }
   return { id, phone };
 }
 

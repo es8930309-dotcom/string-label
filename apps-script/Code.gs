@@ -89,6 +89,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('🏸 穿線系統')
     .addItem('球拍完成，通知客人（選取的列）', 'menuReady')
     .addSeparator()
+    .addItem('刪除重複的穿線紀錄', 'removeDuplicates')
     .addItem('重新設定（更新程式後執行）', 'setup')
     .addToUi();
 }
@@ -415,7 +416,10 @@ function createRecord(b) {
     if (hit.length === 1) phone = hit[0].phone;
   }
   const t = table(SHEET_RECORDS, R_HEAD);
-  const id = 'R' + Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyMMddHHmmss') + Utilities.getUuid().slice(0, 4).toUpperCase();
+  const id = String(b.id || '') ||
+    'R' + Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyMMddHHmmss') + Utilities.getUuid().slice(0, 4).toUpperCase();
+  const dup = t.rows.find((r) => r['編號'] === id);
+  if (dup) return { id, phone: dup['手機'] }; // retry of a record already saved
   appendRow(t, {
     '編號': id, '建立時間': now(), '收拍日期': b.date || '', '標籤名字': name, '手機': phone,
     '線種': b.string || '', '主線': b.main || '', '橫線': b.cross || '', '預拉': b.pre ? b.pre + '%' : '',
@@ -582,4 +586,26 @@ function setupRichMenu() {
   lineApi('user/all/richmenu/' + id, null, 'post');
   old.forEach((o) => { try { lineApi('richmenu/' + o, null, 'delete'); } catch (err) {} });
   console.log('圖文選單設定完成：' + id);
+}
+
+// ---------- clean-up ----------
+/** 刪除內容完全一樣、還在「穿線中」的重複紀錄（保留最早的那一筆） */
+function removeDuplicates() {
+  const ui = SpreadsheetApp.getUi();
+  const t = table(SHEET_RECORDS, R_HEAD);
+  const keyOf = (r) => ['收拍日期', '標籤名字', '手機', '線種', '主線', '橫線', '預拉', '磅數'].map((k) => r[k]).join('|');
+  const seen = {}, extra = [];
+  t.rows.forEach((r) => {
+    const k = keyOf(r);
+    if (seen[k] && r['狀態'] === ST.DOING) extra.push(r); else if (!seen[k]) seen[k] = true;
+  });
+  if (!extra.length) { ui.alert('沒有重複的紀錄。'); return; }
+  const list = extra.slice(0, 15).map((r) => `${r['收拍日期']} ${r['標籤名字']} ${r['線種']} ${r['磅數']}`).join('\n');
+  const ok = ui.alert('刪除重複紀錄',
+    `找到 ${extra.length} 筆重複（內容和前面某一筆完全一樣，保留最早那筆）：\n\n${list}${extra.length > 15 ? '\n…' : ''}\n\n` +
+    '注意：同一位客人同一天穿兩支一模一樣的線和磅數，也會被當成重複。\n確定要刪除嗎？',
+    ui.ButtonSet.YES_NO);
+  if (ok !== ui.Button.YES) return;
+  withLock(() => extra.map((r) => r._row).sort((a, b) => b - a).forEach((row) => t.sh.deleteRow(row)));
+  ui.alert(`已刪除 ${extra.length} 筆重複紀錄。`);
 }

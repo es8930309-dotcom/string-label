@@ -781,6 +781,8 @@ summary .pill { margin-left: 6px; }
       await task.waitForFinished();
       addHistory();
       const rec = {
+        // own id, so a retried upload is never added twice
+        id: "R" + new Date().toISOString().replace(/\D/g, "").slice(2, 14) + Math.random().toString(36).slice(2, 6).toUpperCase(),
         name: $("phone").value.trim(), phone: selPhone, string: $("string").value.trim(),
         main: $("tension").value.trim(), cross: currentCross().trim(), pre, tension: currentTension(), date: $("date").value,
       };

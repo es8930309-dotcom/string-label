@@ -1,45 +1,8 @@
 /**
- * 嘉友體育 穿線取拍系統（Google 試算表 + LINE 官方帳號）
- *
- * 1. 只需要改下面 CONFIG 這一段。
- * 2. 第一次貼上後，執行一次 setup()（建立「客人」「穿線紀錄」工作表）。
- * 3. 部署為「網頁應用程式」，把網址貼到 LINE Developers 的 Webhook URL，
- *    也貼到標籤 App 的「設定 → 雲端紀錄」。
+ * 程式碼.gs —— 嘉友體育 穿線取拍系統（Google 試算表 + LINE 官方帳號）
+ * 這個檔案不用改；要改的內容都在「設定.gs」。
+ * 更新程式時，只要把這個檔案整個換成新版，然後重新部署。
  */
-const CONFIG = {
-  // LINE Developers → Messaging API → Channel access token (long-lived)
-  LINE_TOKEN: '在這裡貼上 Channel access token',
-  // 自己設定一組店家密碼（標籤 App 要填一樣的），不要告訴客人
-  API_KEY: '在這裡設定店家密碼',
-  SHOP_NAME: '嘉友體育',
-  SHOP_INFO: '🏸 嘉友體育\n📍 地址：（請填寫）\n🕘 營業時間：（請填寫）\n📞 電話：（請填寫）',
-  // 圖文選單其他按鈕的回覆：左邊是按鈕送出的文字，右邊是機器人回覆的內容（\n 是換行，可以放網址）
-  REPLIES: {
-    '臨打團': '🏸 臨打團\n📅 時間：（請填寫）\n📍 地點：（請填寫）\n💰 費用：（請填寫）\n✍️ 報名方式：（請填寫）',
-    '羽球團課': '🏸 羽球團課\n📚 課程內容：（請填寫）\n📅 上課時間：（請填寫）\n💰 費用：（請填寫）\n✍️ 報名方式：（請填寫）',
-    '個別指導': '🏸 個別指導\n📚 內容：（請填寫）\n📅 時間：預約制（請填寫）\n💰 費用：（請填寫）\n✍️ 預約方式：（請填寫）',
-  },
-  // 訊息裡「有出現」左邊的字，就回覆右邊的內容（客人不用打得一字不差）
-  KEYWORDS: {
-    '羽技非凡': '🏸 羽技非凡教學\n課程介紹請看這裡 👇\nhttps://docs.google.com/document/d/12lt9tbdDTZVRmn1v_Ls2KL1tRTtnQpcpJK8Avu9tQB0/edit?usp=drive_link',
-    '我想學球': '🏸 羽技非凡教學\n課程介紹請看這裡 👇\nhttps://docs.google.com/document/d/12lt9tbdDTZVRmn1v_Ls2KL1tRTtnQpcpJK8Avu9tQB0/edit?usp=drive_link',
-  },
-  // 訊息裡有出現這些字，就回覆客人的穿線紀錄（例如「我想穿線」）
-  HISTORY_WORDS: ['穿線'],
-};
-
-// 圖文選單（四格）。換圖片或按鈕後，執行一次 setupRichMenu()
-const RICH_MENU = {
-  image: 'https://raw.githubusercontent.com/es8930309-dotcom/string-label/main/line-assets/richmenu-4.jpg',
-  // [x, y, 寬, 高, 按下後送出的文字]（圖片大小 2500 × 1686，四格）
-  areas: [
-    [0, 0, 1250, 843, '臨打團'],
-    [1250, 0, 1250, 843, '穿線紀錄'],
-    [0, 843, 1250, 843, '我想學球'],
-    [1250, 843, 1250, 843, '店面在哪'],
-  ],
-};
-
 // ----------------------------------------------------------------------------
 const SHEET_CUSTOMERS = '客人';
 const SHEET_RECORDS = '穿線紀錄';
@@ -50,7 +13,7 @@ const OLD_READY = ['待取拍', '已取拍']; // earlier versions
 const isReady = (v) => v === ST.READY || OLD_READY.indexOf(v) >= 0;
 const MENU = { RACKET: '我的球拍', HISTORY: '穿線紀錄', CHANGE: '修改手機', INFO: '店家資訊' };
 
-const WELCOME =
+const welcome = () =>
   `歡迎加入${CONFIG.SHOP_NAME} 🏸\n\n` +
   '請直接輸入您的手機號碼（例如 0912345678）完成綁定。\n' +
   '球拍穿好時，我們會用 LINE 通知您。';
@@ -105,8 +68,8 @@ function setup() {
   // checkboxes for existing rows, ticked when already done
   if (t.rows.length) {
     const box = sh.getRange(2, doneCol, t.rows.length, 1);
-    box.clearFormat(); box.insertCheckboxes();
-    box.setValues(t.rows.map((r) => [isReady(r['狀態'])]));
+    box.clearContent(); box.setNumberFormat('General'); box.insertCheckboxes();
+    t.rows.forEach((r, i) => { if (isReady(r['狀態'])) box.getCell(i + 1, 1).check(); });
   }
   stRange.setDataValidation(statusRule());
   // 勾「完成」或改狀態時自動傳 LINE 通知
@@ -310,7 +273,7 @@ function handleLineEvent(ev) {
   if (ev.type === 'follow') {
     reply(ev.replyToken, cust
       ? `歡迎回來 🏸 您已綁定手機 ${maskPhone(cust['手機'])}。`
-      : WELCOME);
+      : welcome());
     return;
   }
   if (ev.type !== 'message' || !ev.message || ev.message.type !== 'text') return;
@@ -462,7 +425,7 @@ function createRecord(b) {
   t.sh.getRange(last, t.h.indexOf('狀態') + 1).setDataValidation(statusRule());
   if (t.h.indexOf('完成') >= 0) { // column is added by setup()
     const box = t.sh.getRange(last, t.h.indexOf('完成') + 1);
-    box.clearFormat(); box.insertCheckboxes();
+    box.clearContent(); box.setNumberFormat('General'); box.insertCheckboxes();
   }
   return { id, phone };
 }

@@ -97,6 +97,9 @@ function setup() {
     t = table(SHEET_RECORDS, R_HEAD);
   }
   const doneCol = t.h.indexOf('完成') + 1, stCol = t.h.indexOf('狀態') + 1;
+  // replace the old dropdown (穿線中/待取拍/已取拍) first, or renaming statuses is rejected
+  const stRange = sh.getRange(2, stCol, sh.getMaxRows() - 1, 1);
+  stRange.clearDataValidations();
   // old statuses → 球拍完成
   t.rows.forEach((r) => { if (OLD_READY.indexOf(r['狀態']) >= 0) updateRow(t, r, { '狀態': ST.READY }); });
   // checkboxes for existing rows, ticked when already done
@@ -105,7 +108,7 @@ function setup() {
     box.clearFormat(); box.insertCheckboxes();
     box.setValues(t.rows.map((r) => [isReady(r['狀態'])]));
   }
-  sh.getRange(2, stCol, sh.getMaxRows() - 1, 1).setDataValidation(statusRule());
+  stRange.setDataValidation(statusRule());
   // 勾「完成」或改狀態時自動傳 LINE 通知
   const book = SpreadsheetApp.getActiveSpreadsheet();
   const has = ScriptApp.getProjectTriggers().some((tr) => tr.getHandlerFunction() === 'onStatusEdit');

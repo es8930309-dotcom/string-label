@@ -288,6 +288,13 @@ function handleLineEvent(ev) {
     cache.remove('rebind:' + uid);
     return;
   }
+  if (phone && cust) {
+    // a bound customer typing a number: only their own records, never someone else's
+    reply(ev.replyToken, phone === cust['手機']
+      ? myHistory(cust)
+      : `您綁定的是 ${maskPhone(cust['手機'])}，只能查詢這支號碼的穿線紀錄。\n要改綁新號碼，請輸入：修改手機`);
+    return;
+  }
 
   if (CONFIG.REPLIES && Object.prototype.hasOwnProperty.call(CONFIG.REPLIES, text)) {
     reply(ev.replyToken, CONFIG.REPLIES[text]);
@@ -358,7 +365,9 @@ function bindPhone(uid, phone) {
         'LINE userId': uid, '綁定時間': now(),
       });
     }
-    return `綁定完成 ✅\n手機：${maskPhone(phone)}\n\n球拍穿好時會用 LINE 通知您。\n下方選單可以查詢「我的球拍」和「穿線紀錄」。`;
+    const done = `綁定完成 ✅\n手機：${maskPhone(phone)}\n\n球拍穿好時會用 LINE 通知您。\n以後輸入手機號碼，或按選單的「穿線紀錄」，都能查詢。`;
+    const hist = myHistory({ '手機': phone });
+    return hist.indexOf('📋') === 0 ? done + '\n\n' + hist : done;
   });
 }
 

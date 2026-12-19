@@ -6,7 +6,7 @@
 // ----------------------------------------------------------------------------
 const SHEET_CUSTOMERS = '客人';
 const SHEET_RECORDS = '穿線紀錄';
-const C_HEAD = ['手機', '末三碼', '姓名', 'LINE名稱', 'LINE userId', '綁定時間', '備註'];
+const C_HEAD = ['手機', '末三碼', '姓名', '暱稱', 'LINE名稱', 'LINE userId', '綁定時間', '備註'];
 const R_HEAD = ['編號', '建立時間', '收拍日期', '標籤名字', '手機', '線種', '主線', '橫線', '預拉', '磅數', '完成', '狀態', '通知時間', '備註'];
 const ST = { DOING: '穿線中', READY: '球拍完成' };
 const OLD_READY = ['待取拍', '已取拍']; // earlier versions
@@ -402,8 +402,19 @@ function handleApi(action, b) {
   }
 }
 
-function custOut(c) {
-  return { phone: c['手機'], name: customerName(c), bound: !!c['LINE userId'] };
+// 暱稱：店家幫熟客取的名字（例如標籤上印的「皮卡中」），可以有好幾個，用「、」分開
+function aliasesOf(c) {
+  return String(c['暱稱'] || '').split(/[,，、]/).map((x) => x.trim()).filter(Boolean);
+}
+
+/** exact = 這個名字以前就確認過是這位客人（暱稱、姓名或完整手機一模一樣），可以自動帶入 */
+function isExact(c, q) {
+  return !/^\d{1,9}$/.test(q) &&
+    (aliasesOf(c).indexOf(q) >= 0 || customerName(c) === q || c['LINE名稱'] === q || c['手機'] === normPhone(q));
+}
+
+function custOut(c, q) {
+  return { phone: c['手機'], name: customerName(c), bound: !!c['LINE userId'], exact: isExact(c, q || '') };
 }
 
 function lookup(q) {
@@ -412,16 +423,35 @@ function lookup(q) {
   const rows = table(SHEET_CUSTOMERS, C_HEAD).rows.filter((c) => c['手機']);
   const hit = /^\d{3}$/.test(q)
     ? rows.filter((c) => c['末三碼'] === q)
-    : rows.filter((c) => customerName(c).indexOf(q) >= 0 || c['LINE名稱'].indexOf(q) >= 0 || c['手機'] === normPhone(q));
-  return hit.slice(0, 10).map(custOut);
+    : rows.filter((c) => isExact(c, q) || aliasesOf(c).some((a) => a.indexOf(q) >= 0) ||
+        customerName(c).indexOf(q) >= 0 || String(c['LINE名稱']).indexOf(q) >= 0);
+  hit.sort((a, b) => isExact(b, q) - isExact(a, q));
+  return hit.slice(0, 10).map((c) => custOut(c, q));
+}
+
+/** 店家點選過「皮卡中 = 這位客人」，記成暱稱，下次輸入「皮卡中」就會自動帶入 */
+function addAlias(phone, name) {
+  if (!phone || !name || /^\d+$/.test(name)) return;
+  let t = table(SHEET_CUSTOMERS, C_HEAD);
+  const c = t.rows.find((x) => x['手機'] === phone);
+  if (!c || isExact(c, name)) return;
+  if (t.h.indexOf('暱稱') < 0) { // older sheet: add the column at the end
+    t.sh.getRange(1, t.h.length + 1).setValue('暱稱').setFontWeight('bold');
+    t = table(SHEET_CUSTOMERS, C_HEAD);
+  }
+  const row = t.rows.find((x) => x['手機'] === phone);
+  updateRow(t, row, { '暱稱': aliasesOf(row).concat(name).join('、') });
 }
 
 function createRecord(b) {
   const name = String(b.name || '').trim();
   if (!name) throw new Error('缺少末三碼或名字');
   let phone = normPhone(b.phone);
-  if (!phone) {
-    const hit = lookup(name);
+  if (phone) {
+    addAlias(phone, name);
+  } else {
+    // only link on its own when the name was confirmed before; 末三碼 always needs a tap
+    const hit = lookup(name).filter((c) => c.exact);
     if (hit.length === 1) phone = hit[0].phone;
   }
   const t = table(SHEET_RECORDS, R_HEAD);
@@ -471,8 +501,9 @@ function markReady(id, phoneIn) {
   let phone = normPhone(phoneIn) || r['手機'];
   if (!phone) {
     const hit = lookup(r['標籤名字']);
-    if (hit.length > 1) return { needChoice: true, candidates: hit };
-    if (hit.length === 1) phone = hit[0].phone;
+    const exact = hit.filter((c) => c.exact);
+    if (exact.length === 1) phone = exact[0].phone;
+    else if (hit.length) return { needChoice: true, candidates: hit }; // even one: let the shop confirm
   }
   if (phone && phone !== r['手機']) updateRow(t, r, { '手機': phone });
 

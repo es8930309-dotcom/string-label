@@ -127,6 +127,9 @@ summary { padding: 12px 14px; cursor: pointer; font-weight: 500; }
 .empty { font-size: 13px; color: var(--muted); margin: 0; }
 .match { display: grid; gap: 6px; }
 .match .hint { font-size: 13px; }
+.match .linked { font-size: 14px; font-weight: 700; color: var(--ok); }
+.match .unlinked { font-size: 13px; color: var(--warn); }
+#custSearch { min-height: 40px; font-size: 14px; }
 .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .pill.doing { color: var(--warn); border-color: var(--warn); }
 .pill.ready { color: var(--ok); border-color: var(--ok); }
@@ -180,6 +183,7 @@ summary .pill { margin-left: 6px; }
     <div class="field">
       <input id="phone" maxlength="8" placeholder="手機末三碼/名字" aria-label="手機末三碼/名字" required>
       <div id="custMatch" class="match" hidden></div>
+      <input id="custSearch" placeholder="找其他客人：末三碼、完整手機或名字" aria-label="找其他客人" hidden>
     </div>
 
     <div class="field">
@@ -580,18 +584,22 @@ summary .pill { margin-left: 6px; }
   const mask = (p) => (p ? `${p.slice(0, 4)}-***-${p.slice(7)}` : "");
 
   let lookupTimer = 0, lookupSeq = 0;
-  function scheduleLookup() {
+  // q: the label text, or what was typed in "找其他客人"
+  function scheduleLookup(q) {
     clearTimeout(lookupTimer);
-    const q = $("phone").value.trim();
-    selPhone = ""; matches = [];
-    if (!cloudOn() || !q || (/^\d+$/.test(q) && q.length !== 3)) { drawMatches(); return; }
+    const fromSearch = typeof q === "string";
+    if (!fromSearch) { q = $("phone").value.trim(); selPhone = ""; $("custSearch").value = ""; }
+    q = q.trim(); matches = [];
+    if (!cloudOn() || !q || (/^\d+$/.test(q) && q.length !== 3 && q.length !== 10)) { drawMatches(); return; }
     lookupTimer = setTimeout(async () => {
       const seq = ++lookupSeq;
       try {
         const j = await api("lookup", { q });
         if (seq !== lookupSeq) return;
         matches = j.customers || [];
-        if (matches.length === 1) selPhone = matches[0].phone;
+        // only a name confirmed before is picked on its own; 末三碼 always needs a tap
+        const exact = matches.filter((c) => c.exact);
+        if (!fromSearch && exact.length === 1) selPhone = exact[0].phone;
       } catch (e) { matches = []; }
       drawMatches();
     }, 400);
@@ -599,21 +607,28 @@ summary .pill { margin-left: 6px; }
   function drawMatches() {
     const box = $("custMatch"); box.innerHTML = "";
     const q = $("phone").value.trim();
-    box.hidden = !cloudOn() || !q;
+    box.hidden = $("custSearch").hidden = !cloudOn() || !q;
     if (box.hidden) return;
-    if (!matches.length) {
-      box.append(el("span", { className: "hint", textContent: "找不到已綁定的客人。照樣可以列印，之後再通知。" }));
-      return;
+    const sel = matches.find((c) => c.phone === selPhone);
+    if (selPhone) {
+      box.append(el("span", { className: "linked", textContent: `✅ 對應客人：${sel ? sel.name || "未命名" : ""} ${mask(selPhone)}` }));
+      if (!/^\d+$/.test(q) && sel && !sel.exact) box.append(el("span", { className: "hint", textContent: `下次輸入「${q}」會自動帶入這位客人` }));
+    } else {
+      box.append(el("span", { className: "unlinked", textContent: "⚪ 還沒對應客人：照樣能列印，但客人在 LINE 查不到這筆，也收不到完成通知" }));
     }
-    box.append(el("span", { className: "hint", textContent: matches.length > 1 ? "有好幾位客人，請選一位：" : "客人：" }));
-    const row = el("div", { className: "chips" });
-    matches.forEach((c) => {
-      const b = el("button", { type: "button", className: "chip", textContent: `${c.name || "未命名"} ${mask(c.phone)}` });
-      b.setAttribute("aria-pressed", String(selPhone === c.phone));
-      b.onclick = () => { selPhone = selPhone === c.phone ? "" : c.phone; drawMatches(); };
-      row.append(b);
-    });
-    box.append(row);
+    if (matches.length) {
+      box.append(el("span", { className: "hint", textContent: selPhone ? "選錯了可以改點：" : "是這位客人就點他（不是就不用點）：" }));
+      const row = el("div", { className: "chips" });
+      matches.forEach((c) => {
+        const b = el("button", { type: "button", className: "chip", textContent: `${c.name || "未命名"} ${mask(c.phone)}` });
+        b.setAttribute("aria-pressed", String(selPhone === c.phone));
+        b.onclick = () => { selPhone = selPhone === c.phone ? "" : c.phone; drawMatches(); };
+        row.append(b);
+      });
+      box.append(row);
+    } else if (!selPhone) {
+      box.append(el("span", { className: "hint", textContent: "找不到符合的客人，可以在下面用末三碼或手機搜尋。" }));
+    }
   }
 
   // records that failed to upload are kept and retried
@@ -838,7 +853,8 @@ summary .pill { margin-left: 6px; }
   $("logoRight").checked = cfg.logoRight; $("rotate").checked = cfg.rotate;
 
   ["phone", "string", "tension", "cross", "date"].forEach((id) => $(id).addEventListener("input", onInput));
-  $("phone").addEventListener("input", scheduleLookup);
+  $("phone").addEventListener("input", () => scheduleLookup());
+  $("custSearch").addEventListener("input", (e) => scheduleLookup(e.target.value));
   $("apiUrl").value = cfg.apiUrl; $("apiKey").value = cfg.apiKey;
   const saveApi = () => { cfg.apiUrl = $("apiUrl").value.trim(); cfg.apiKey = $("apiKey").value.trim(); saveCfg(); loadOrders(); };
   $("apiUrl").addEventListener("change", saveApi); $("apiKey").addEventListener("change", saveApi);

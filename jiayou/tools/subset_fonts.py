@@ -6,7 +6,7 @@ import sys, pathlib
 from fontTools import subset
 src = pathlib.Path(sys.argv[1])
 here = pathlib.Path(__file__).resolve().parent.parent
-text = (here / "index.html").read_text(encoding="utf-8")
+text = "".join(f.read_text(encoding="utf-8") for f in here.rglob("*.html"))  # every page of the site
 chars = set(text) | set(chr(c) for c in range(0x20, 0x7F)) | set("，。、：；！？「」『』（）～—…・｜％")
 for w in (400, 700, 800):
     f = src / f"line-seed-tw-chinese-traditional-{w}-normal.woff2"

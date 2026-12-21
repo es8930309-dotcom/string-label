@@ -125,10 +125,16 @@ summary { padding: 12px 14px; cursor: pointer; font-weight: 500; }
 .hist-item .num { font-size: 20px; }
 .hist-item button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .empty { font-size: 13px; color: var(--muted); margin: 0; }
+.btn.wide { width: 100%; }
+.q-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; background: var(--chip); }
+.q-item canvas { width: 88px; height: 48px; image-rendering: pixelated; background: #fff; border-radius: 3px; }
+.q-item .q-text { min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+.q-item .q-text b { display: block; font-size: 16px; }
+.q-item button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--err); cursor: pointer; }
 .match { display: grid; gap: 6px; }
 .match .hint { font-size: 13px; }
 .match .linked { font-size: 14px; font-weight: 700; color: var(--ok); }
-.match .unlinked { font-size: 13px; color: var(--warn); }
+.match .unlinked, .q-item .unlinked { font-size: 13px; color: var(--warn); }
 #custSearch { min-height: 40px; font-size: 14px; }
 .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .pill.doing { color: var(--warn); border-color: var(--warn); }
@@ -219,7 +225,16 @@ summary .pill { margin-left: 6px; }
       <label class="lbl" for="date">日期</label>
       <input id="date" type="date">
     </div>
+    <button type="button" id="addQueue" class="btn wide">＋ 加入待印清單（最後一起印）</button>
   </form>
+
+  <details id="queueBox" open hidden>
+    <summary>待印清單 <span id="queueCount" class="pill"></span></summary>
+    <div class="panel">
+      <div id="queue" class="history"></div>
+      <button type="button" id="printAll" class="btn primary wide" disabled>全部列印</button>
+    </div>
+  </details>
 
   <details id="ordersBox" open hidden>
     <summary>穿線中的球拍 <span id="ordersCount" class="pill" hidden></span></summary>
@@ -347,7 +362,8 @@ summary .pill { margin-left: 6px; }
 
   // ---------- label drawing ----------
   const canvas = $("label");
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const mainCtx = canvas.getContext("2d", { willReadFrequently: true });
+  let ctx = mainCtx; // drawLabel() points this at other canvases (queue thumbnails, batch pages)
 
   function fmtDate(v) {
     if (!v) return "";
@@ -390,7 +406,16 @@ summary .pill { margin-left: 6px; }
   // name / string + tension / date on the right. With cross tension AND
   // pre-stretch, name + string share line 1 and tension gets line 2.
   // Otherwise, if string + tension do not fit on one line, they get a line each.
-  function render() {
+  // the label being typed in the form, as a record
+  function formData() {
+    return { name: $("phone").value.trim(), string: $("string").value.trim(), main: $("tension").value.trim(),
+      cross: currentCross().trim(), pre, date: $("date").value };
+  }
+  function drawLabel(target, r) {
+    const prev = ctx; ctx = target;
+    try { drawLabelInner(r); } finally { ctx = prev; }
+  }
+  function drawLabelInner(r) {
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
     const leftW = 80, colGap = 8;
     const lx = cfg.logoRight ? W - leftW - 4 : 4;
@@ -399,11 +424,9 @@ summary .pill { margin-left: 6px; }
     const logoS = 58;
     drawLogo(ctx, lx + (leftW - logoS) / 2, 5, logoS, logoS);
 
-    const name = $("phone").value.trim();
-    const str = $("string").value.trim();
-    const ten = currentTension();
-    const date = fmtDate($("date").value);
-    $("tensionOut").textContent = ten || "—";
+    const name = r.name, str = r.string;
+    const ten = tensionText(r.main, r.cross, r.pre);
+    const date = fmtDate(r.date);
 
     ctx.fillStyle = "#000"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
     if (cfg.shopName) fitText(cfg.shopName, lx + leftW / 2, 84, leftW, 17, 900, CJK_FONT);
@@ -420,16 +443,16 @@ summary .pill { margin-left: 6px; }
     function drawLine2(p, t) { ctx.font = `700 ${p.s}px ${LABEL_FONT}`; ctx.fillText(t, p.x, 58); }
 
     const combined = [str, ten].filter(Boolean).join("  ");
-    const crossCross = currentCross().trim() && currentCross().trim() !== $("tension").value.trim();
-    const p2 = placeLine2(crossCross && pre ? ten : combined);
-    if (crossCross && pre && p2) {
+    const crossPre = !!(r.cross && r.cross !== r.main && r.pre);
+    const p2 = placeLine2(crossPre ? ten : combined);
+    if (crossPre && p2) {
       // name + string also sits beside the logo: grow left before shrinking
       const l1 = [name || "---", str].filter(Boolean).join(" ");
       ctx.font = `900 20px ${LABEL_FONT}`;
       if (ctx.measureText(l1).width <= rw) fitText(l1, cx, 32, rw, 24, 900, LABEL_FONT);
       else fitText(l1, (ex0 + ex1) / 2, 32, ex1 - ex0, 22, 900, LABEL_FONT);
       drawLine2(p2, ten);
-    } else if (!(crossCross && pre) && p2) {
+    } else if (!crossPre && p2) {
       fitText(name || "---", cx, 32, rw, 24, 900, LABEL_FONT);
       drawLine2(p2, combined);
     } else {
@@ -440,7 +463,10 @@ summary .pill { margin-left: 6px; }
     fitText(date, cx, 84, rw, 19, 700, LABEL_FONT);
     ctx.textAlign = "left";
     threshold(ctx, 0, 0, W, H, 150);
-
+  }
+  function render() {
+    drawLabel(mainCtx, formData());
+    $("tensionOut").textContent = currentTension() || "—";
     $("logoHint").hidden = !!logoImg;
     updatePrintBtn();
   }
@@ -457,15 +483,16 @@ summary .pill { margin-left: 6px; }
         document.fonts.load('700 24px "Noto Sans TC"', text),
         document.fonts.load('900 24px "Barlow Condensed"', text),
         document.fonts.load('700 24px "Barlow Condensed"', text),
-      ]).then(render, () => {});
+      ]).then(() => { render(); drawQueue(); }, () => {});
     }, 150);
   }
 
-  function printCanvas() {
-    if (!cfg.rotate) return canvas;
+  function printCanvas(src) {
+    src = src || canvas;
+    if (!cfg.rotate) return src;
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d");
-    x.translate(W, H); x.rotate(Math.PI); x.drawImage(canvas, 0, 0);
+    x.translate(W, H); x.rotate(Math.PI); x.drawImage(src, 0, 0);
     return c;
   }
 
@@ -648,7 +675,7 @@ summary .pill { margin-left: 6px; }
   }
   async function saveRecord(rec) {
     if (!cloudOn()) return "";
-    const box = store.get("outbox", []); box.push(rec); store.set("outbox", box);
+    const box = store.get("outbox", []); box.push(...[].concat(rec)); store.set("outbox", box);
     const left = await flushOutbox();
     loadOrders();
     return left ? `，但有 ${left} 筆紀錄還沒上傳到試算表。原因：${lastUploadError}。請到「設定 → 雲端紀錄」按「測試連線」` : "，已建立穿線紀錄";
@@ -724,9 +751,85 @@ summary .pill { margin-left: 6px; }
   }
 
   function updatePrintBtn() {
-    const ok = client && client.isConnected() && $("phone").value.trim() !== "" && !busy;
-    $("print").disabled = !ok;
+    const on = !!(client && client.isConnected()) && !busy;
+    $("print").disabled = !(on && $("phone").value.trim() !== "");
+    const q = store.get("queue", []);
+    $("printAll").disabled = !(on && q.length);
+    const pages = q.reduce((s, x) => s + (x.qty || 1), 0);
+    $("printAll").textContent = !q.length ? "全部列印" : on ? `全部列印（${pages} 張）` : busy ? "列印中…" : `全部列印（${pages} 張）：請先按左下「連線」`;
   }
+
+  // ---------- batch printing queue ----------
+  function drawQueue() {
+    const q = store.get("queue", []), box = $("queue");
+    $("queueBox").hidden = !q.length;
+    $("queueCount").textContent = `${q.length} 筆`;
+    box.innerHTML = "";
+    q.forEach((item) => {
+      const c = el("canvas", { width: W, height: H });
+      drawLabel(c.getContext("2d", { willReadFrequently: true }), item);
+      const text = el("div", { className: "q-text" },
+        el("b", { textContent: item.name + (item.cust ? `（${item.cust}）` : "") }),
+        [item.string, item.tension, fmtDate(item.date), (item.qty || 1) > 1 ? `× ${item.qty} 張` : ""].filter(Boolean).join(" · "),
+        item.phone ? "" : el("span", { className: "unlinked", textContent: "　⚪ 未對應客人" }));
+      const del = el("button", { type: "button", textContent: "移除" });
+      del.onclick = () => { store.set("queue", store.get("queue", []).filter((x) => x.id !== item.id)); drawQueue(); };
+      box.append(el("div", { className: "q-item" }, c, text, del));
+    });
+    updatePrintBtn();
+  }
+  $("addQueue").onclick = () => {
+    const r = formData();
+    if (!r.name) { setMsg("請先輸入手機末三碼或名字", "err"); $("phone").focus(); return; }
+    const sel = matches.find((c) => c.phone === selPhone);
+    const q = store.get("queue", []);
+    q.push(Object.assign(makeRecord(r), { cust: sel ? sel.name : "", qty }));
+    store.set("queue", q);
+    drawQueue();
+    setMsg(`已加入待印清單，共 ${q.length} 筆`, "ok");
+    resetForNext();
+  };
+  async function printAll() {
+    const q = store.get("queue", []);
+    if (!q.length || !client || !client.isConnected()) return;
+    busy = true; updatePrintBtn();
+    const dir = client.getModelMetadata()?.printDirection || "left";
+    const taskName = client.getPrintTaskType() || "D110";
+    const total = q.reduce((s, x) => s + (x.qty || 1), 0);
+    const printed = [];
+    let task;
+    try {
+      task = client.protocol.newPrintTask(taskName, {
+        totalPages: total, density: Number(cfg.density), labelType: lib.LabelType.WithGaps,
+      });
+      await task.printInit();
+      for (const item of q) {
+        setMsg(`批次列印中… 第 ${printed.length + 1} / ${q.length} 筆`);
+        const c = el("canvas", { width: W, height: H });
+        drawLabel(c.getContext("2d", { willReadFrequently: true }), item);
+        await task.printPage(lib.ImageEncoder.encodeCanvas(printCanvas(c), lib.PageColorType.SingleColor, dir), item.qty || 1);
+        await task.waitForPageFinished();
+        printed.push(item);
+        // take it off the list right away, so a later failure never prints it twice
+        store.set("queue", store.get("queue", []).filter((x) => x.id !== item.id));
+        addHistory(item);
+        drawQueue();
+      }
+      await task.waitForFinished();
+      setMsg(`批次列印完成：${printed.length} 筆` + (cloudOn() ? "，正在建立紀錄…" : ""), "ok");
+    } catch (e) {
+      setMsg(`印到第 ${printed.length + 1} 筆時失敗：${e.message || e}。已印好的 ${printed.length} 筆已從清單移除，剩下的還在清單裡，可以再按一次「全部列印」`, "err");
+    } finally {
+      try { if (task) await task.printEnd(); else await client.protocol.printEnd(); } catch {}
+      busy = false; updatePrintBtn();
+    }
+    if (printed.length && cloudOn()) {
+      const recs = printed.map(({ cust, qty: n, ...rec }) => rec);
+      const t = await saveRecord(recs);
+      if (t) setMsg(`批次列印完成：${printed.length} 筆${t}`, t.includes("還沒") ? "err" : "ok");
+    }
+  }
+  $("printAll").onclick = printAll;
 
   function setMsg(t, kind) { const m = $("msg"); m.textContent = t || ""; m.className = kind || ""; }
   function setStatus(t, kind) { const s = $("status"); s.textContent = t; s.className = "status" + (kind ? " " + kind : ""); }
@@ -794,18 +897,11 @@ summary .pill { margin-left: 6px; }
       await task.printInit();
       await task.printPage(enc, n);
       await task.waitForFinished();
-      addHistory();
-      const rec = {
-        // own id, so a retried upload is never added twice
-        id: "R" + new Date().toISOString().replace(/\D/g, "").slice(2, 14) + Math.random().toString(36).slice(2, 6).toUpperCase(),
-        name: $("phone").value.trim(), phone: selPhone, string: $("string").value.trim(),
-        main: $("tension").value.trim(), cross: currentCross().trim(), pre, tension: currentTension(), date: $("date").value,
-      };
+      const rec = makeRecord(formData());
+      addHistory(rec);
       setMsg(`已列印 ${n} 張` + (cloudOn() ? "，正在建立紀錄…" : ""), "ok");
       saveRecord(rec).then((t) => { if (t) setMsg(`已列印 ${n} 張${t}`, t.includes("還沒") ? "err" : "ok"); });
-      // next customer: clear the name and the one-off tension options
-      $("phone").value = ""; $("crossOn").checked = false; $("cross").value = ""; pre = "";
-      onInput(); scheduleLookup(); $("phone").focus();
+      resetForNext();
     } catch (e) {
       setMsg("列印失敗：" + (e.message || e), "err");
     } finally {
@@ -815,12 +911,23 @@ summary .pill { margin-left: 6px; }
   }
 
   // ---------- history ----------
-  function addHistory() {
+  // record sent to the sheet; own id so a retried upload is never added twice
+  function makeRecord(r) {
+    return {
+      id: "R" + new Date().toISOString().replace(/\D/g, "").slice(2, 14) + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      name: r.name, phone: selPhone, string: r.string, main: r.main, cross: r.cross, pre: r.pre,
+      tension: tensionText(r.main, r.cross, r.pre), date: r.date,
+    };
+  }
+  // next customer: clear the name, copies and the one-off tension options
+  function resetForNext() {
+    $("phone").value = ""; $("crossOn").checked = false; $("cross").value = ""; pre = "";
+    qty = 1; $("qty").textContent = qty;
+    onInput(); scheduleLookup(); $("phone").focus();
+  }
+  function addHistory(r) {
     const h = store.get("history", []);
-    h.unshift({
-      phone: $("phone").value.trim(), string: $("string").value.trim(), tension: $("tension").value.trim(),
-      cross: currentCross().trim(), pre, date: $("date").value,
-    });
+    h.unshift({ phone: r.name, string: r.string, tension: r.main, cross: r.cross, pre: r.pre, date: r.date });
     store.set("history", h.slice(0, 20));
     drawHistory();
   }
@@ -897,7 +1004,7 @@ summary .pill { margin-left: 6px; }
 
   if (!navigator.bluetooth || !lib) { $("noBt").hidden = false; $("connect").disabled = true; }
 
-  onInput(); drawHistory();
+  onInput(); drawHistory(); drawQueue();
   flushOutbox().then(loadOrders);
   loadLogo(store.get("logo", DEFAULT_LOGO));
 })();

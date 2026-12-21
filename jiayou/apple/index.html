@@ -38,7 +38,8 @@ a { color: inherit; }
 /* global nav: thin, black */
 .gnav { position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
 .gnav .wrap { display: flex; align-items: center; justify-content: space-between; height: 44px; gap: 16px; }
-.gnav .brand { font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: 0; white-space: nowrap; }
+.gnav .brand img { width: 24px; height: 24px; }
+.gnav .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: 0; white-space: nowrap; }
 .gnav nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
 .gnav nav::-webkit-scrollbar { display: none; }
 .gnav nav a { font-size: 13px; letter-spacing: -0.12px; text-decoration: none; color: rgba(255,255,255,.8); white-space: nowrap; transition: color .2s; }
@@ -135,6 +136,9 @@ a { color: inherit; }
 .cols a { text-decoration: none; } .cols a:hover { text-decoration: underline; }
 .legal { border-top: 1px solid #d2d2d7; margin-top: 32px; padding-top: 16px; font-size: 12px; color: var(--ink-48); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
+.slogan-wm { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); height: 86%; width: auto; opacity: .08; pointer-events: none; }
+@media (max-width: 640px) { .slogan-wm { height: 60%; right: -6%; } }
+
 /* quiet entrance */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
@@ -160,7 +164,7 @@ a { color: inherit; }
 
 <header class="gnav">
   <div class="wrap">
-    <a class="brand" href="#top">嘉友體育</a>
+    <a class="brand" href="#top"><img src="../img/logo-white.png" width="24" height="24" alt="">嘉友體育</a>
     <nav aria-label="主選單">
       <a href="#stringing">穿線</a><a href="#club">臨打團</a><a href="#biz">工商</a><a href="#lessons">教學</a><a href="#visit">店面</a>
     </nav>
@@ -324,9 +328,23 @@ a { color: inherit; }
     </div>
   </section>
 
-  <!-- LINE -->
-  <section class="tile dark" id="line">
+  <!-- 用品 -->
+  <section class="tile parchment" id="goods">
     <div class="wrap">
+      <p class="eyebrow">羽球用品</p>
+      <h2 class="h-lg">球拍、球鞋，店裡買得到。</h2>
+      <p class="tagline-lg">握把布等羽球用品也都有。</p>
+      <div class="grid g2">
+        <div class="card"><h3>球拍主打</h3><ul class="brands"><li>美津濃</li><li>BONNY</li><li>塔瑞尼斯</li><li>初應</li></ul></div>
+        <div class="card"><h3>球鞋主打</h3><ul class="brands"><li>美津濃</li></ul><p class="fine">買拍可以順便穿線，來店直接問就好。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINE -->
+  <section class="tile dark" id="line" style="position:relative;overflow:hidden">
+    <img class="slogan-wm" src="../img/slogan-white.png" alt="" aria-hidden="true">
+    <div class="wrap" style="position:relative">
       <p class="eyebrow">LINE 官方帳號</p>
       <h2 class="h-lg">加入好友，什麼都找得到。</h2>
       <p class="tagline-lg">穿線通知、穿線紀錄、臨打團、課程資訊。</p>
@@ -340,7 +358,7 @@ a { color: inherit; }
 <footer class="foot" id="visit">
   <div class="wrap">
     <div class="cols">
-      <div><h4>店面</h4><p>嘉義市青年街27號<br><a class="link" href="https://share.google/8nPPotiStfRjct9k6" target="_blank" rel="noopener">Google 地圖導航 ›</a></p></div>
+      <div><h4>店面</h4><p>嘉義市青年街27號<br>球拍、球鞋、羽球用品<br><a class="link" href="https://share.google/8nPPotiStfRjct9k6" target="_blank" rel="noopener">Google 地圖導航 ›</a></p></div>
       <div><h4>營業時間</h4><p>週一到週五 12:30–19:30<br>週六 公休<br>週日 12:30–18:30</p></div>
       <div><h4>聯絡</h4><p><a href="tel:052369008">05-236-9008</a><br><a href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE @068dbulf</a></p></div>
       <div><h4>追蹤</h4><p><a href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener">Instagram</a><br><a href="../lessons/">羽技非凡上課須知</a></p></div>

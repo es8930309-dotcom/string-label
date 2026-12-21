@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>嘉友體育｜嘉義羽球</title>
+<meta name="description" content="嘉友體育：嘉義羽球店，穿線、嘉友體育臨打團、羽技非凡教學、羽球小學堂。">
+<style>
+/* Trial version following the supplied DESIGN.md (Apple-style gallery):
+   full-bleed tiles alternating white / parchment / near-black, centered headlines with tight tracking,
+   one blue accent for every action, pill buttons, hairline cards, no card shadows. */
+:root {
+  --primary: #0066cc;
+  --primary-focus: #0071e3;
+  --primary-on-dark: #2997ff;
+  --ink: #1d1d1f;
+  --ink-80: #333333;
+  --ink-48: #7a7a7a;
+  --body-muted: #cccccc;
+  --hairline: #e0e0e0;
+  --canvas: #ffffff;
+  --parchment: #f5f5f7;
+  --pearl: #fafafc;
+  --tile: #272729;
+  --tile-2: #2a2a2c;
+  --black: #000000;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 44px; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 17px/1.47 var(--font); letter-spacing: -0.374px; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+
+/* global nav: thin, black */
+.gnav { position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.gnav .wrap { display: flex; align-items: center; justify-content: space-between; height: 44px; gap: 16px; }
+.gnav .brand { font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: 0; white-space: nowrap; }
+.gnav nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+.gnav nav::-webkit-scrollbar { display: none; }
+.gnav nav a { font-size: 13px; letter-spacing: -0.12px; text-decoration: none; color: rgba(255,255,255,.8); white-space: nowrap; transition: color .2s; }
+.gnav nav a:hover, .gnav nav a.active { color: #fff; }
+
+/* tiles */
+.tile { padding-block: 80px; text-align: center; }
+.tile.parchment { background: var(--parchment); }
+.tile.dark { background: var(--tile); color: #fff; }
+.tile.dark-2 { background: var(--tile-2); color: #fff; }
+.hero-h { font: 600 56px/1.07 var(--display); letter-spacing: -0.28px; margin: 0; text-wrap: balance; }
+.h-lg { font: 600 40px/1.1 var(--display); letter-spacing: 0; margin: 0; text-wrap: balance; }
+.tagline-lg { font: 400 28px/1.14 var(--display); letter-spacing: .196px; margin: 10px 0 0; text-wrap: balance; }
+.tile.dark .tagline-lg, .tile.dark-2 .tagline-lg { color: var(--body-muted); }
+.eyebrow { font: 600 21px/1.19 var(--display); letter-spacing: .231px; margin: 0 0 6px; }
+.tile.dark .eyebrow, .tile.dark-2 .eyebrow { color: var(--body-muted); }
+.lead { max-width: 34em; margin: 16px auto 0; color: var(--ink-80); }
+.tile.dark .lead, .tile.dark-2 .lead { color: var(--body-muted); }
+
+.ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 11px 22px; border-radius: 9999px; font: 400 17px/1 var(--font); letter-spacing: -0.374px; text-decoration: none; border: 1px solid var(--primary); transition: transform .15s ease; }
+.pill:active { transform: scale(.95); }
+.pill.primary { background: var(--primary); color: #fff; }
+.pill.ghost { background: transparent; color: var(--primary); }
+.tile.dark .pill.ghost, .tile.dark-2 .pill.ghost { color: var(--primary-on-dark); border-color: var(--primary-on-dark); }
+.pill svg { width: 18px; height: 18px; }
+.link { color: var(--primary); text-decoration: none; }
+.link:hover { text-decoration: underline; }
+.tile.dark .link, .tile.dark-2 .link { color: var(--primary-on-dark); }
+:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
+
+/* hero art: the one product-style shadow sits under the racket */
+.hero-art { margin: 48px auto 0; width: min(100%, 520px); }
+.hero-art svg { width: 100%; height: auto; filter: drop-shadow(3px 5px 30px rgba(0,0,0,.22)); }
+
+/* utility cards */
+.grid { display: grid; gap: 20px; margin-top: 48px; text-align: left; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px; color: var(--ink); }
+.tile.parchment .card { border-color: rgba(0,0,0,.06); }
+.card h3 { font: 600 21px/1.19 var(--display); letter-spacing: .231px; margin: 0 0 8px; }
+.card p { margin: 0; color: var(--ink-80); }
+.card .fine { font-size: 14px; letter-spacing: -0.224px; color: var(--ink-48); margin-top: 12px; }
+.dark-card { background: #1d1d1f; border: 0; color: #fff; }
+.dark-card p { color: var(--body-muted); }
+
+/* numbered steps on dark tile */
+.steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: left; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 1px solid rgba(255,255,255,.2); padding-top: 16px; }
+.steps li::before { content: counter(s); display: block; font: 600 40px/1.1 var(--display); color: var(--primary-on-dark); margin-bottom: 8px; }
+.steps b { display: block; font-weight: 600; }
+.steps span { font-size: 14px; letter-spacing: -0.224px; color: var(--body-muted); }
+
+.brands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.brands li { border: 1px solid var(--hairline); border-radius: 11px; padding: 12px 4px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: .04em; background: var(--pearl); }
+.rows { list-style: none; margin: 16px 0 0; padding: 0; }
+.rows li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+.rows li:first-child { border-top: 0; }
+.rows .n { font: 600 17px/1.47 var(--display); color: var(--primary); }
+.rows b { font-weight: 600; display: block; }
+.rows span { font-size: 14px; letter-spacing: -0.224px; color: var(--ink-48); }
+
+/* venues */
+.venue .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: -0.224px; color: var(--ink-48); }
+.venue .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--v); }
+.venue .day { font: 600 40px/1.1 var(--display); margin: 6px 0 2px; }
+.venue .place { font: 600 21px/1.19 var(--display); }
+.venue dl { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+.venue dt { color: var(--ink-48); font-size: 14px; letter-spacing: -0.224px; padding-top: 2px; }
+.venue dd { margin: 0; }
+.venue .price { font: 600 28px/1.14 var(--display); margin-top: 16px; }
+.venue .price small { font: 400 14px var(--font); color: var(--ink-48); }
+
+.feats { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
+.feats li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+.feats svg { width: 28px; height: 28px; stroke: var(--ink); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feats b { display: block; font-weight: 600; }
+.feats span { font-size: 14px; letter-spacing: -0.224px; color: var(--ink-48); }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; padding: 0; list-style: none; }
+.chips li { border-radius: 9999px; padding: 6px 14px; font-size: 14px; letter-spacing: -0.224px; background: rgba(255,255,255,.08); color: #fff; }
+.fineprint { max-width: 46em; margin: 32px auto 0; font-size: 12px; line-height: 1.5; letter-spacing: -0.12px; color: var(--ink-48); }
+
+.qr-card { display: inline-block; background: #fff; border-radius: 18px; padding: 16px; margin-top: 40px; color: var(--ink); }
+.qr-card img { display: block; width: 168px; height: 168px; image-rendering: pixelated; }
+.qr-card span { display: block; font-size: 14px; letter-spacing: -0.224px; margin-top: 6px; color: var(--ink-80); }
+
+/* footer: dense on parchment */
+.foot { background: var(--parchment); color: var(--ink-80); padding-block: 48px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 14px; letter-spacing: -0.224px; }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.cols h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; color: var(--ink); }
+.cols p { margin: 0; line-height: 2; }
+.cols a { text-decoration: none; } .cols a:hover { text-decoration: underline; }
+.legal { border-top: 1px solid #d2d2d7; margin-top: 32px; padding-top: 16px; font-size: 12px; color: var(--ink-48); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* quiet entrance */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 1068px) { .hero-h { font-size: 48px; } }
+@media (max-width: 833px) {
+  .g3, .feats, .cols { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .tile { padding-block: 56px; }
+  .hero-h { font-size: 34px; }
+  .h-lg { font-size: 30px; }
+  .tagline-lg { font-size: 21px; }
+  .g2, .g3, .feats { grid-template-columns: 1fr; }
+  .gnav nav { gap: 14px; }
+}
+@media (max-width: 419px) { .hero-h { font-size: 30px; } .gnav .brand { font-size: 14px; } .gnav nav a { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .pill { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="gnav">
+  <div class="wrap">
+    <a class="brand" href="#top">嘉友體育</a>
+    <nav aria-label="主選單">
+      <a href="#stringing">穿線</a><a href="#club">臨打團</a><a href="#biz">工商</a><a href="#lessons">教學</a><a href="#visit">店面</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- hero -->
+  <section class="tile">
+    <div class="wrap">
+      <p class="eyebrow">嘉義羽球</p>
+      <h1 class="hero-h">打羽球的大小事，<br>來嘉友就對了。</h1>
+      <p class="tagline-lg">穿線、臨打、教學，一個地方都找得到。</p>
+      <div class="ctas">
+        <a class="pill primary" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">加入 LINE</a>
+        <a class="pill ghost" href="#visit">店面在哪</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 300">
+          <g transform="translate(250 125) rotate(-62)">
+            <clipPath id="f"><ellipse rx="78" ry="104"/></clipPath>
+            <g clip-path="url(#f)" stroke="#c7c7cc" stroke-width="2.2">
+              <path d="M-66-110v220M-50-110v220M-34-110v220M-18-110v220M-2-110v220M14-110v220M30-110v220M46-110v220M62-110v220"/>
+              <path d="M-90-88h180M-90-72h180M-90-56h180M-90-40h180M-90-24h180M-90-8h180M-90 8h180M-90 24h180M-90 40h180M-90 56h180M-90 72h180M-90 88h180"/>
+            </g>
+            <ellipse rx="78" ry="104" fill="none" stroke="#1d1d1f" stroke-width="11"/>
+            <path d="M0 104v72" stroke="#1d1d1f" stroke-width="10"/>
+            <rect x="-12" y="170" width="24" height="92" rx="9" fill="#1d1d1f"/>
+          </g>
+          <g transform="translate(118 108) rotate(-70) scale(.9)">
+            <path d="M-32-60h64l-14 62h-36z" fill="#fff" stroke="#d2d2d7" stroke-width="2"/>
+            <path d="M-16-60l8 62M0-60v62M16-60l-8 62" stroke="#d2d2d7" stroke-width="2"/>
+            <rect x="-20" y="0" width="40" height="12" rx="3" fill="#0066cc"/><path d="M-20 12q20 40 40 0z" fill="#0066cc"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 穿線 -->
+  <section class="tile dark" id="stringing">
+    <div class="wrap">
+      <p class="eyebrow">穿線服務</p>
+      <h2 class="h-lg">球拍交給我。</h2>
+      <p class="tagline-lg">穿好了，LINE 通知你來拿。</p>
+      <p class="lead">每次穿的線種和磅數，我都幫你記著。下次想穿一樣的，說「照上次」就好。</p>
+      <ol class="steps">
+        <li><b>送拍到店</b><span>告訴我線種和磅數，不確定可以現場問</span></li>
+        <li><b>貼上標籤</b><span>手機末三碼、線種、磅數都在上面</span></li>
+        <li><b>LINE 通知</b><span>穿好了，官方帳號會傳訊息給你</span></li>
+        <li><b>來店取拍</b><span>營業時間內隨時來拿</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="tile parchment">
+    <div class="wrap">
+      <div class="grid g2" style="margin-top:0">
+        <div class="card">
+          <h3>線種選擇</h3>
+          <p>這些品牌的球線，店裡都有。</p>
+          <ul class="brands"><li>YONEX</li><li>VICTOR</li><li>KIZUNA</li><li>GOSEN</li><li>TOALSON</li><li>MIZUNO</li></ul>
+          <p class="fine">不知道選哪條？告訴我你的打法和習慣，現場幫你挑。價格依線種不同，歡迎現場或私訊問。</p>
+        </div>
+        <div class="card">
+          <h3>用 LINE 查穿線紀錄</h3>
+          <ol class="rows">
+            <li><span class="n">1</span><div><b>加入官方帳號</b><span>LINE ID：@068dbulf</span></div></li>
+            <li><span class="n">2</span><div><b>輸入手機號碼</b><span>第一次輸入就完成綁定</span></div></li>
+            <li><span class="n">3</span><div><b>按「穿線紀錄」</b><span>以前穿過的線和磅數，一次看完</span></div></li>
+          </ol>
+          <p class="fine">只看得到自己綁定的號碼，別人查不到你的資料。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 臨打團 -->
+  <section class="tile" id="club">
+    <div class="wrap">
+      <p class="eyebrow">嘉友體育臨打團</p>
+      <h2 class="h-lg">下班就有球打。</h2>
+      <p class="tagline-lg">不用自己找人，一個人來也 OK。</p>
+      <div class="grid g3">
+        <div class="card venue" style="--v:#4A6FB5">
+          <span class="tag"><span class="dot"></span>國民運動中心</span>
+          <div class="day">週二</div><div class="place">國民場</div>
+          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>程度</dt><dd>初階、中階</dd></dl>
+          <div class="price">180 <small>元</small></div>
+        </div>
+        <div class="card venue" style="--v:#A8458F">
+          <span class="tag"><span class="dot"></span>湖美羽球館</span>
+          <div class="day">週四</div><div class="place">湖美場</div>
+          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>程度</dt><dd>中階</dd></dl>
+          <div class="price">180 <small>元</small></div>
+        </div>
+        <div class="card venue" style="--v:#2E7A5C">
+          <span class="tag"><span class="dot"></span>嘉大林森樂育堂</span>
+          <div class="day">週日</div><div class="place">林森場</div>
+          <dl><dt>時間</dt><dd>19:00–21:00</dd><dt>程度</dt><dd>初階</dd></dl>
+          <div class="price">160 <small>元</small></div>
+        </div>
+      </div>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><div><b>季繳優惠</b><span>費用更便宜，名額優先保留</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><div><b>集點換獎品</b><span>累積參加次數，兌換紀念衫等獎品</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg><div><b>商品優惠</b><span>優惠訊息在社群優先公布</span></div></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg><div><b>工商交流</b><span>各行各業的球友互相介紹</span></div></li>
+        <li><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M13 7l-3 5h4l-3 5"/></svg><div><b>行充免費借</b><span>打球不怕手機沒電</span></div></li>
+        <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="5" ry="6"/><path d="M12 14v8M9 5h6M8 8h8M9 11h6"/></svg><div><b>現場收拍</b><span>球拍直接在球場交給我穿線</span></div></li>
+      </ul>
+      <div class="ctas" style="margin-top:48px">
+        <a class="pill primary" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a>
+        <a class="pill ghost" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 私訊</a>
+      </div>
+      <p class="lead" style="font-size:14px;color:var(--ink-48)">用 LINE 登入報名系統就能報名、查點數。沒辦法來的話，前一天私訊說一聲。</p>
+    </div>
+  </section>
+
+  <!-- 工商服務 -->
+  <section class="tile dark-2" id="biz">
+    <div class="wrap">
+      <p class="eyebrow">臨打團球友專屬</p>
+      <h2 class="h-lg">免費工商服務。</h2>
+      <p class="tagline-lg">你的專業，讓全團球友都看見。</p>
+      <p class="lead">臨打團球友不限季打，都能免費刊登，長期開放。</p>
+      <ol class="steps" style="grid-template-columns:repeat(3,1fr)">
+        <li><b>用 LINE 登入</b><span>臨打團報名系統</span></li>
+        <li><b>填上你的服務</b><span>在「工商服務」寫下你做什麼</span></li>
+        <li><b>審核後刊登</b><span>我確認內容後就刊登</span></li>
+      </ol>
+      <ul class="chips"><li>洗車</li><li>咖啡</li><li>音樂</li><li>美髮</li><li>你的服務</li></ul>
+      <div class="ctas"><a class="pill primary" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">用 LINE 登入</a></div>
+      <p class="fineprint">免責聲明：工商服務內容由球友自行提供，嘉友體育臨打團僅提供刊登空間，不保證內容正確，也不參與任何交易；消費或合作前請自行確認，糾紛由雙方自行處理。</p>
+    </div>
+  </section>
+
+  <!-- 教學 -->
+  <section class="tile parchment" id="lessons">
+    <div class="wrap">
+      <p class="eyebrow">羽技非凡教學</p>
+      <h2 class="h-lg">想打得更好，找我就對了。</h2>
+      <p class="tagline-lg">團課、營隊、個別指導。</p>
+      <div class="grid g3">
+        <div class="card"><h3>團課</h3><p>每週末上課，分成人組、兒童組，跟一群球友一起練。</p><p class="fine"><a class="link" href="../lessons/">看上課須知 ›</a></p></div>
+        <div class="card"><h3>營隊</h3><p>寒暑假開課，給國小到國中的學生，假期集中練習。</p></div>
+        <div class="card"><h3>個別指導</h3><p>想一對一上課，我幫你媒合適合的教練。</p><p class="fine"><a class="link" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 詢問 ›</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 羽球小學堂 -->
+  <section class="tile" id="school">
+    <div class="wrap">
+      <p class="eyebrow">羽球小學堂</p>
+      <h2 class="h-lg">羽球小知識，輕鬆看。</h2>
+      <p class="lead">小猴教練用短影片分享羽球相關的小知識。想學球技和戰術，歡迎來上<a class="link" href="../lessons/">羽技非凡的課</a>。</p>
+      <div class="ctas">
+        <a class="pill primary" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener">到 Facebook 看</a>
+        <a class="pill ghost" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener">到 Instagram 看</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINE -->
+  <section class="tile dark" id="line">
+    <div class="wrap">
+      <p class="eyebrow">LINE 官方帳號</p>
+      <h2 class="h-lg">加入好友，什麼都找得到。</h2>
+      <p class="tagline-lg">穿線通知、穿線紀錄、臨打團、課程資訊。</p>
+      <div class="ctas"><a class="pill primary" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">加入好友</a></div>
+      <p class="lead">LINE ID：@068dbulf</p>
+      <div class="qr-card"><img src="../line-qr.png" alt="加入嘉友體育 LINE 官方帳號的 QR Code" width="168" height="168"><span>用手機掃描加好友</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="visit">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>店面</h4><p>嘉義市青年街27號<br><a class="link" href="https://share.google/8nPPotiStfRjct9k6" target="_blank" rel="noopener">Google 地圖導航 ›</a></p></div>
+      <div><h4>營業時間</h4><p>週一到週五 12:30–19:30<br>週六 公休<br>週日 12:30–18:30</p></div>
+      <div><h4>聯絡</h4><p><a href="tel:052369008">05-236-9008</a><br><a href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE @068dbulf</a></p></div>
+      <div><h4>追蹤</h4><p><a href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener">Instagram</a><br><a href="../lessons/">羽技非凡上課須知</a></p></div>
+    </div>
+    <div class="legal"><span>嘉友體育・嘉義羽球</span><a class="link" href="../">回到原版網站</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sel = ".tile .eyebrow, .tile h2, .tagline-lg, .lead, .card, .steps li, .feats li, .qr-card, .ctas";
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.closest("section.tile") === document.querySelector("section.tile")) return; // hero shows at once
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 80 + "ms";
+      el.classList.add("reveal"); io.observe(el);
+    });
+  }
+  const links = [...document.querySelectorAll(".gnav nav a")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  let t = false;
+  function spy() {
+    t = false; let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === cur));
+  }
+  addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

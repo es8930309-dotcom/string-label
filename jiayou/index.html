@@ -157,6 +157,69 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 .soc svg { width: 20px; height: 20px; }
 .foot .wrap { align-items: center; }
 
+/* section heads */
+.sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.sec-head h2 { margin: 0; }
+.sec-head .sub { margin: 2px 0 0; font-weight: 700; color: var(--jy-muted); font-size: 16px; }
+.sec-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--jy-main); color: var(--jy-accent); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(31,78,158,.25); }
+.sec-ico svg { width: 28px; height: 28px; }
+h3.bar { display: flex; align-items: center; gap: 10px; font-size: 20px; margin: 0 0 4px; }
+h3.bar::before { content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--jy-accent); flex: none; }
+section.block > h3.bar { margin: 28px 0 12px; }
+.p-sub { margin: 0 0 12px; color: var(--jy-muted); }
+/* brand logos */
+.two > *, .panel { min-width: 0; }
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.logos li { background: #fff; border-radius: 12px; height: 64px; display: grid; place-items: center; padding: 10px; font-weight: 800; letter-spacing: .06em; color: var(--jy-main); }
+.logos img { max-height: 40px; max-width: 100%; object-fit: contain; }
+/* LINE lookup steps */
+.mini { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.mini li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; background: #fff; border-radius: 14px; padding: 10px 12px; }
+.mi { width: 44px; height: 44px; border-radius: 12px; background: var(--jy-main); color: #fff; display: grid; place-items: center; }
+.mi svg { width: 24px; height: 24px; }
+.mini b { display: block; font-weight: 800; font-size: 17px; line-height: 1.4; }
+.mini span:not(.mi) { font-size: 14px; color: var(--jy-muted); }
+.privacy { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 14px; font-weight: 700; color: var(--jy-main); }
+.privacy svg { width: 18px; height: 18px; flex: none; }
+/* venues: each session in its venue color */
+.venues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.venue { border-radius: 18px; overflow: hidden; background: #fff; border: 2px solid var(--v); transition: transform .25s ease, box-shadow .25s ease; }
+.venue:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15,33,71,.15); }
+.v-top { background: var(--v); color: #fff; padding: 14px 18px; display: flex; align-items: baseline; gap: 10px; }
+.v-top .day { font-weight: 800; font-size: 26px; }
+.v-top .place { font-weight: 800; font-size: 18px; opacity: .92; }
+.v-body { padding: 14px 18px 16px; display: grid; gap: 10px; }
+.v-body .level { justify-self: start; background: var(--va); color: #fff; font-weight: 800; font-size: 13px; padding: 2px 12px; border-radius: 999px; }
+.v-body dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.v-body dt { color: var(--jy-muted); font-size: 14px; }
+.v-body dd { margin: 0; font-weight: 700; }
+.v-body .fee { color: var(--v); font-size: 20px; font-weight: 800; line-height: 1.3; }
+/* feature rows: icon left, text right */
+.features { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.features li { background: #fff; border: 2px solid var(--jy-blue); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.features b { display: block; font-weight: 800; font-size: 17px; line-height: 1.4; }
+.features li span:not(.f-ico) { font-size: 14px; color: var(--jy-muted); line-height: 1.5; display: block; }
+.f-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--jy-accent); color: var(--jy-ink); display: grid; place-items: center; }
+.f-ico svg { width: 24px; height: 24px; }
+/* biz steps */
+.bsteps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; counter-reset: b; }
+.bsteps li { counter-increment: b; background: #fff; color: var(--jy-ink); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; position: relative; }
+.bi { width: 52px; height: 52px; border-radius: 50%; background: var(--jy-accent); display: grid; place-items: center; position: relative; }
+.bi svg { width: 26px; height: 26px; }
+.bi::after { content: counter(b); position: absolute; top: -4px; right: -4px; width: 22px; height: 22px; border-radius: 50%; background: var(--jy-main); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; }
+.bsteps b { display: block; font-weight: 800; font-size: 19px; line-height: 1.35; }
+.bsteps li span:not(.bi) { font-size: 15px; color: var(--jy-muted); }
+/* LINE box with QR */
+.line-box { background: var(--jy-main); color: #fff; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.line-box h2 { color: #fff; margin: 0 0 4px; }
+.line-box .sub { margin: 0 0 18px; color: var(--jy-accent-soft); font-weight: 700; }
+.line-text { display: grid; gap: 12px; }
+.line-text .sub { margin: 0; }
+.lineid { font-weight: 800; font-size: 18px; }
+.qr { margin: 0; background: #fff; border-radius: 18px; padding: 14px; text-align: center; color: var(--jy-ink); }
+.qr img { display: block; width: 180px; height: 180px; image-rendering: pixelated; }
+.qr figcaption { font-weight: 800; font-size: 14px; margin-top: 6px; }
+
 /* placeholders for info still to come */
 .todo { display: inline-block; border: 2px dashed #D64545; color: #B03030; background: #FFF4F4; border-radius: 8px; padding: 0 8px; font-size: 14px; font-weight: 700; }
 
@@ -164,6 +227,8 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 .shop { background: var(--jy-ink); color: #fff; margin-top: 56px; }
 .shop .wrap { padding-block: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .shop h2 { color: #fff; }
+.shop .sec-ico { background: var(--jy-accent); color: var(--jy-ink); box-shadow: none; }
+.shop .sec-head .sub { color: var(--jy-accent-soft); }
 .shop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
 .shop dt { color: var(--jy-accent-soft); font-weight: 700; }
 .shop dd { margin: 0; }
@@ -181,8 +246,13 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
   .steps { grid-template-columns: 1fr 1fr; }
   .steps.three { grid-template-columns: 1fr; }
   .two, .shop .wrap, .perks, .signup { grid-template-columns: 1fr; }
-  .features { grid-template-columns: 1fr 1fr; }
-  .sessions.club3 { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  .venues, .bsteps { grid-template-columns: 1fr; }
+  .logos li { font-size: 14px; letter-spacing: .02em; padding: 8px 4px; }
+  .panel { padding: 20px 16px; }
+  .line-box { grid-template-columns: 1fr; }
+  .qr { display: none; }
+  .sec-ico { width: 46px; height: 46px; } .sec-ico svg { width: 24px; height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .anim, .hero-art, .hero-art .shuttle { animation: none; }
@@ -278,66 +348,75 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 
   <!-- 穿線 -->
   <section class="block wrap" id="stringing">
-    <div class="eyebrow">STRINGING</div>
-    <h2>穿線服務</h2>
-    <p class="lead">球拍交給我們，穿好會用 LINE 通知你來拿。每次穿的線種和磅數都幫你記著，下次想穿一樣的，直接說「照上次」就好。</p>
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.5" rx="6" ry="6.5"/><path d="M12 15v7M8 5h8M7 8.5h10M8 12h8M10 3v11M14 3v11"/></svg></span>
+      <div><h2>穿線服務</h2><p class="sub">球拍交給我，穿好用 LINE 通知你來拿</p></div>
+    </header>
+    <p class="lead">每次穿的線種和磅數，我都幫你記著。下次想穿一樣的，說「照上次」就好。</p>
     <ol class="steps">
-      <li><b>送拍到店</b><span>告訴我們線種和磅數，不確定可以現場問</span></li>
+      <li><b>送拍到店</b><span>告訴我線種和磅數，不確定可以現場問</span></li>
       <li><b>貼上標籤</b><span>球拍貼上你的手機末三碼、線種、磅數</span></li>
       <li><b>LINE 通知</b><span>穿好了，官方帳號會傳訊息給你</span></li>
       <li><b>來店取拍</b><span>營業時間內隨時來拿</span></li>
     </ol>
     <div class="two">
       <div class="panel">
-        <h3>線種選擇</h3>
-        <p style="margin:0 0 12px">這些品牌的球線我們都有：</p>
-        <ul class="brands">
-          <li>YONEX</li><li>VICTOR</li><li>KIZUNA</li><li>GOSEN</li><li>TOALSON</li><li>MIZUNO</li>
-        </ul>
-        <p class="note">不知道選哪條？告訴我們你的打法和習慣，現場幫你挑。價格依線種不同，歡迎現場或私訊詢問。</p>
+        <h3 class="bar">線種選擇</h3>
+        <p class="p-sub">這些品牌的球線，店裡都有</p>
+        <ul class="logos"><li><img src="logos/yonex.png" alt="YONEX" loading="lazy" onerror="this.parentNode.textContent=this.alt"></li><li><img src="logos/victor.png" alt="VICTOR" loading="lazy" onerror="this.parentNode.textContent=this.alt"></li><li><img src="logos/kizuna.png" alt="KIZUNA" loading="lazy" onerror="this.parentNode.textContent=this.alt"></li><li><img src="logos/gosen.png" alt="GOSEN" loading="lazy" onerror="this.parentNode.textContent=this.alt"></li><li><img src="logos/toalson.png" alt="TOALSON" loading="lazy" onerror="this.parentNode.textContent=this.alt"></li><li><img src="logos/mizuno.png" alt="MIZUNO" loading="lazy" onerror="this.parentNode.textContent=this.alt"></li></ul>
+        <p class="note">不知道選哪條？告訴我你的打法和習慣，現場幫你挑。價格依線種不同，歡迎現場或私訊問。</p>
       </div>
       <div class="panel">
-        <h3>用 LINE 查穿線紀錄</h3>
-        <p style="margin:0">加入嘉友體育 LINE 官方帳號，第一次輸入你的手機號碼完成綁定。之後點選單的「穿線紀錄」，就能看到以前穿過的線和磅數，球拍穿好也會自動通知你。</p>
-        <p class="note">只看得到自己綁定的號碼，別人查不到你的資料。</p>
+        <h3 class="bar">用 LINE 查穿線紀錄</h3>
+        <ol class="mini">
+          <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>加入官方帳號</b><span>LINE ID：@068dbulf</span></div></li>
+          <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>輸入手機號碼</b><span>第一次輸入就完成綁定</span></div></li>
+          <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><div><b>按「穿線紀錄」</b><span>以前穿過的線和磅數，一次看完</span></div></li>
+        </ol>
+        <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>只看得到自己綁定的號碼，別人查不到你的資料</p>
       </div>
     </div>
   </section>
 
   <!-- 臨打團 -->
-  <section class="block wrap club" id="club">
-    <div class="eyebrow">PICKUP GAMES</div>
-    <h2>嘉友體育臨打團</h2>
-    <p class="lead">新手友善，一個人來也 OK！每週固定三個場次，挑你方便的時間來打。</p>
-    <div class="sessions club3">
-      <div class="session">
-        <span class="day">週二</span><span class="place">國民場</span><span class="level">初階・中階</span>
-        <dl><dt>地點</dt><dd>國民運動中心</dd><dt>時間</dt><dd>20:00–22:00</dd><dt>費用</dt><dd>180 元</dd></dl>
+  <section class="block wrap" id="club">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 14.3c3.2-.4 7 1.6 7 5.7"/></svg></span>
+      <div><h2>嘉友體育臨打團</h2><p class="sub">下班就有球打，不用自己找人</p></div>
+    </header>
+    <p class="lead">固定時間、固定場地，下班直接來打就好。新手友善，一個人來也 OK！</p>
+    <div class="venues">
+      <div class="venue" style="--v:#4A6FB5;--va:#C8203A">
+        <div class="v-top"><span class="day">週二</span><span class="place">國民場</span></div>
+        <div class="v-body"><span class="level">初階・中階</span>
+          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>國民運動中心</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
       </div>
-      <div class="session">
-        <span class="day">週四</span><span class="place">湖美場</span><span class="level">中階</span>
-        <dl><dt>地點</dt><dd>湖美羽球館</dd><dt>時間</dt><dd>20:00–22:00</dd><dt>費用</dt><dd>180 元</dd></dl>
+      <div class="venue" style="--v:#A8458F;--va:#E8702A">
+        <div class="v-top"><span class="day">週四</span><span class="place">湖美場</span></div>
+        <div class="v-body"><span class="level">中階</span>
+          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>湖美羽球館</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
       </div>
-      <div class="session">
-        <span class="day">週日</span><span class="place">林森場</span><span class="level">初階</span>
-        <dl><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>時間</dt><dd>19:00–21:00</dd><dt>費用</dt><dd>160 元</dd></dl>
+      <div class="venue" style="--v:#2E7A5C;--va:#B8413A">
+        <div class="v-top"><span class="day">週日</span><span class="place">林森場</span></div>
+        <div class="v-body"><span class="level">初階</span>
+          <dl><dt>時間</dt><dd>19:00–21:00</dd><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>費用</dt><dd class="fee">160 元</dd></dl></div>
       </div>
     </div>
-    <h3 style="margin-top:8px">臨打團特色</h3>
+    <h3 class="bar">臨打團特色</h3>
     <ul class="features">
-          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>季繳優惠</b><span>費用更便宜，名額優先保留</span></li>
-          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><b>集點換獎品</b><span>累積參加次數，兌換不同獎品，例如紀念衫</span></li>
-          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></span><b>商品優惠</b><span>優惠訊息在社群優先公布</span></li>
-          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></span><b>工商交流</b><span>各行各業的球友互相介紹</span></li>
-          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M13 7l-3 5h4l-3 5"/></svg></span><b>行充免費借</b><span>打球不怕手機沒電</span></li>
-          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="5" ry="6"/><path d="M12 14v8M9 5h6M8 8h8M9 11h6"/></svg></span><b>現場收拍</b><span>球拍直接在球場交給我們穿線</span></li>
+      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><b>季繳優惠</b><span>費用更便宜，名額優先保留</span></div></li>
+      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><div><b>集點換獎品</b><span>累積參加次數，兌換不同獎品，例如紀念衫</span></div></li>
+      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></span><div><b>商品優惠</b><span>優惠訊息在社群優先公布</span></div></li>
+      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></span><div><b>工商交流</b><span>各行各業的球友互相介紹</span></div></li>
+      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M13 7l-3 5h4l-3 5"/></svg></span><div><b>行充免費借</b><span>打球不怕手機沒電</span></div></li>
+      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8" rx="5" ry="6"/><path d="M12 14v8M9 5h6M8 8h8M9 11h6"/></svg></span><div><b>現場收拍</b><span>球拍直接在球場交給我穿線</span></div></li>
     </ul>
     <div class="panel signup">
       <div>
         <h3>怎麼報名</h3>
-        <p style="margin:0 0 16px">用 LINE 登入臨打團報名系統就能報名，也能查自己的點數。LINE 官方帳號選單的「臨打團」頁也找得到。沒辦法來的話，前一天私訊說一聲～</p>
+        <p style="margin:0">用 LINE 登入臨打團報名系統就能報名，也能查自己的點數。沒辦法來的話，前一天私訊說一聲～</p>
       </div>
-      <div class="cta-row"><a class="btn btn-main" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a><a class="btn btn-line" href="#line">加入 LINE 官方帳號</a></div>
+      <div class="cta-row"><a class="btn btn-main" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a><a class="btn btn-line" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 私訊</a></div>
     </div>
   </section>
 
@@ -347,10 +426,10 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
       <span class="banner">嘉友體育臨打團｜球友專屬</span>
       <h2>免費工商服務</h2>
       <p class="lead">你的專業，讓全團球友都看見。臨打團球友不限季打，都能免費刊登，長期開放。</p>
-      <ol class="steps three">
-        <li><b>用 LINE 登入</b><span>登入臨打團報名系統</span></li>
-        <li><b>填上你的服務</b><span>到「工商服務」寫下你做什麼</span></li>
-        <li><b>審核後刊登</b><span>我們確認內容後就會刊登，全團球友都看得到</span></li>
+      <ol class="bsteps">
+        <li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H3"/></svg></span><div><b>用 LINE 登入</b><span>臨打團報名系統</span></div></li>
+        <li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b>填上你的服務</b><span>在「工商服務」寫下你做什麼</span></div></li>
+        <li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>審核後刊登</b><span>我確認內容後就刊登</span></div></li>
       </ol>
       <ul class="chips" aria-label="例如"><li>洗車</li><li>咖啡</li><li>音樂</li><li>美髮</li><li>你的服務</li></ul>
       <div class="cta-row" style="margin-top:20px"><a class="btn btn-accent" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">用 LINE 登入報名系統</a></div>
@@ -360,13 +439,15 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 
   <!-- 教學 -->
   <section class="block wrap" id="lessons">
-    <div class="eyebrow">LESSONS</div>
-    <h2>羽技非凡教學</h2>
-    <p class="lead">想從頭學好基本動作，或是卡在某個技術想突破，都可以找我們。</p>
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+      <div><h2>羽技非凡教學</h2><p class="sub">團課・營隊・個別指導</p></div>
+    </header>
+    <p class="lead">想從頭學好基本動作，或是卡在某個技術想突破，都可以找我。</p>
     <div class="sessions trio">
       <a class="session link" href="lessons/"><span class="day">團課</span><span class="when">每週末</span><span>成人組、兒童組，跟一群球友一起練</span><span class="more">看上課須知 →</span></a>
       <div class="session"><span class="day">營隊</span><span class="when">寒暑假</span><span>國小到國中的學生，假期集中練習</span></div>
-      <div class="session"><span class="day">個別指導</span><span class="when">幫你媒合教練</span><span>想一對一上課，我們幫你找適合的教練</span></div>
+      <div class="session"><span class="day">個別指導</span><span class="when">幫你媒合教練</span><span>想一對一上課，我幫你找適合的教練</span></div>
     </div>
     <div class="cta-row">
       <a class="btn btn-main" href="lessons/">團體班上課須知</a>
@@ -376,9 +457,11 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 
   <!-- 羽球小學堂 -->
   <section class="block wrap" id="school">
-    <div class="eyebrow">BADMINTON SCHOOL</div>
-    <h2>羽球小學堂</h2>
-    <p class="lead">小猴教練用短影片分享羽球相關的小知識，輕鬆看、長知識。想學球技和戰術，歡迎來上<a href="lessons/">羽技非凡的課</a>。</p>
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/><path d="M8 21h8"/></svg></span>
+      <div><h2>羽球小學堂</h2><p class="sub">羽球小知識，輕鬆看</p></div>
+    </header>
+    <p class="lead">小猴教練用短影片分享羽球相關的小知識。想學球技和戰術，歡迎來上<a href="lessons/">羽技非凡的課</a>。</p>
     <div class="cta-row">
       <a class="btn btn-main social" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg>到 Facebook 看</a>
       <a class="btn btn-line social" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>到 Instagram 看</a>
@@ -387,17 +470,20 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 
   <!-- LINE -->
   <section class="block wrap" id="line">
-    <div class="panel" style="background:var(--jy-main);color:#fff;display:grid;gap:12px">
-      <h2 style="color:#fff;margin:0">加入 LINE、追蹤我們</h2>
-      <p style="margin:0;color:var(--jy-accent-soft);font-weight:700">穿線完成通知、查穿線紀錄、臨打團社群、課程資訊，都在這裡。</p>
-      <div class="cta-row" style="align-items:center">
-        <a class="btn btn-accent social" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg>加入好友</a>
-        <span style="font-weight:700">LINE ID：@068dbulf</span>
+    <div class="line-box">
+      <div class="line-text">
+        <h2>加入 LINE、追蹤嘉友</h2>
+        <p class="sub">穿線完成通知、查穿線紀錄、臨打團、課程資訊，都在這裡。</p>
+        <div class="cta-row" style="align-items:center">
+          <a class="btn btn-accent social" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg>加入好友</a>
+          <span class="lineid">LINE ID：@068dbulf</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-ghost social" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg>Facebook 粉專</a>
+          <a class="btn btn-ghost social" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
+        </div>
       </div>
-      <div class="cta-row">
-        <a class="btn btn-ghost social" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg>Facebook 粉專</a>
-        <a class="btn btn-ghost social" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
-      </div>
+      <figure class="qr"><img src="line-qr.png" alt="加入嘉友體育 LINE 官方帳號的 QR Code" width="180" height="180"><figcaption>手機掃描加好友</figcaption></figure>
     </div>
   </section>
 </main>
@@ -406,8 +492,10 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 <section class="shop" id="shop">
   <div class="wrap">
     <div>
-      <div class="eyebrow">VISIT US</div>
-      <h2>店面資訊</h2>
+      <header class="sec-head">
+        <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span>
+        <div><h2>店面資訊</h2><p class="sub">來店穿線、買球具，都在這裡</p></div>
+      </header>
       <dl>
         <dt>地址</dt><dd>嘉義市青年街27號</dd>
         <dt>營業</dt><dd>週一到週五 12:30–19:30<br>週六 公休<br>週日 12:30–18:30</dd>
@@ -415,7 +503,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
       </dl>
       <div class="cta-row">
         <a class="btn btn-accent" href="https://share.google/8nPPotiStfRjct9k6" target="_blank" rel="noopener">Google 地圖導航</a>
-        <a class="btn btn-ghost" href="tel:052369008">打電話給我們</a>
+        <a class="btn btn-ghost" href="tel:052369008">打電話給我</a>
       </div>
     </div>
     <div class="panel" style="background:rgba(255,255,255,.06)">
@@ -437,7 +525,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // sections rise in as they scroll into view
-  const sel = "section.block .eyebrow, section.block h2, section.block .lead, .card, .steps li, .session, .panel, .features li, .brands li, .biz .chips, .shop .wrap > *";
+  const sel = ".sec-head, section.block .lead, section.block > h3.bar, .card, .steps li, .session, .venue, .panel, .features li, .bsteps li, .biz .chips, .line-box, .shop .wrap > *";
   const els = [...document.querySelectorAll(sel)];
   if (!reduce && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {

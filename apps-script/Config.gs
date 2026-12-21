@@ -18,8 +18,8 @@ const CONFIG = {
   },
   // 訊息裡「有出現」左邊的字，就回覆右邊的內容（客人不用打得一字不差）
   KEYWORDS: {
-    '羽技非凡': '🏸 羽技非凡教學\n上課時間、費用、怎麼預約，都在這裡 👇\nhttps://es8930309-dotcom.github.io/string-label/jiayou/lessons/',
-    '我想學球': '🏸 羽技非凡教學\n上課時間、費用、怎麼預約，都在這裡 👇\nhttps://es8930309-dotcom.github.io/string-label/jiayou/lessons/',
+    '羽技非凡': '🏸 羽技非凡教學\n上課時間、費用、怎麼預約，都在這裡 👇\nhttps://es8930309-dotcom.github.io/expertfriendsport/lessons/',
+    '我想學球': '🏸 羽技非凡教學\n上課時間、費用、怎麼預約，都在這裡 👇\nhttps://es8930309-dotcom.github.io/expertfriendsport/lessons/',
   },
   // 訊息裡有出現這些字，就回覆客人的穿線紀錄（例如「我想穿線」）
   HISTORY_WORDS: ['穿線'],

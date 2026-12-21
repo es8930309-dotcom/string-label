@@ -135,6 +135,20 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 .biz .note { color: rgba(255,255,255,.75); }
 .banner { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 800; padding: 6px 16px; border-radius: 10px; margin-bottom: 16px; }
 
+.brands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.brands li { background: #fff; border-radius: 12px; padding: 12px 6px; text-align: center; font-weight: 800; letter-spacing: .06em; color: var(--jy-main); }
+.features { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.features li { background: #fff; border: 2px solid var(--jy-blue); border-radius: 16px; padding: 16px; display: grid; gap: 2px; align-content: start; }
+.features b { font-weight: 800; font-size: 17px; }
+.features span:last-child { font-size: 14px; color: var(--jy-muted); }
+.f-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--jy-accent); display: grid; place-items: center; margin-bottom: 8px; }
+.f-ico svg { width: 24px; height: 24px; fill: none; stroke: var(--jy-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.signup { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.session .when { display: inline-block; justify-self: start; background: var(--jy-accent); color: var(--jy-ink); font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 999px; }
+.session.link { text-decoration: none; transition: transform .25s ease, border-color .25s ease; }
+.session.link:hover { transform: translateY(-4px); border-color: var(--jy-accent); }
+.session .more { font-weight: 800; color: var(--jy-main); font-size: 14px; }
+
 /* placeholders for info still to come */
 .todo { display: inline-block; border: 2px dashed #D64545; color: #B03030; background: #FFF4F4; border-radius: 8px; padding: 0 8px; font-size: 14px; font-weight: 700; }
 
@@ -158,7 +172,8 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
   .sessions.trio { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
   .steps.three { grid-template-columns: 1fr; }
-  .two, .shop .wrap, .perks { grid-template-columns: 1fr; }
+  .two, .shop .wrap, .perks, .signup { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .anim, .hero-art, .hero-art .shuttle { animation: none; }
@@ -247,7 +262,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
       </a>
       <a class="card" href="#school">
         <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="22" rx="4" fill="none" stroke="#1F4E9E" stroke-width="3"/><path d="M17 14l9 5-9 5z" fill="#F5B700"/><path d="M13 35h14" stroke="#1F4E9E" stroke-width="3" stroke-linecap="round"/></svg>
-        <b>羽球小學堂</b><span>看影片學打球</span>
+        <b>羽球小學堂</b><span>羽球小知識</span>
       </a>
     </div>
   </div>
@@ -265,11 +280,12 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
     </ol>
     <div class="two">
       <div class="panel">
-        <h3>常用線種</h3>
-        <ul class="chips">
-          <li>BG65</li><li>BG65Ti</li><li>BG80</li><li>BG80P</li><li>66UM</li><li>66 Nano</li><li>Exb65</li><li>Ion65</li><li>Z61</li><li>Z63X</li><li>Z65</li><li>Z65X</li><li>Z66</li><li>Z69</li><li>VBS63</li><li>VBS70</li>
+        <h3>線種選擇</h3>
+        <p style="margin:0 0 12px">這些品牌的球線我們都有：</p>
+        <ul class="brands">
+          <li>YONEX</li><li>VICTOR</li><li>KIZUNA</li><li>GOSEN</li><li>TOALSON</li><li>MIZUNO</li>
         </ul>
-        <p class="note">價格：<span class="todo">待補：各線種價格</span></p>
+        <p class="note">不知道選哪條？告訴我們你的打法和習慣，現場幫你挑。價格依線種不同，歡迎現場或私訊詢問。</p>
       </div>
       <div class="panel">
         <h3>用 LINE 查穿線紀錄</h3>
@@ -291,7 +307,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
       </div>
       <div class="session">
         <span class="day">週四</span><span class="place">湖美場</span><span class="level">中階</span>
-        <dl><dt>地點</dt><dd>湖美羽球館</dd><dt>時間</dt><dd><span class="todo">待補</span></dd><dt>費用</dt><dd><span class="todo">待補</span></dd></dl>
+        <dl><dt>地點</dt><dd>湖美羽球館</dd><dt>時間</dt><dd>20:00–22:00</dd><dt>費用</dt><dd>180 元</dd></dl>
       </div>
       <div class="session">
         <span class="day">週六</span><span class="place">國民場</span><span class="level">初階</span>
@@ -299,26 +315,24 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
       </div>
       <div class="session">
         <span class="day">週日</span><span class="place">林森場</span><span class="level">初階</span>
-        <dl><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>時間</dt><dd><span class="todo">待補</span></dd><dt>費用</dt><dd><span class="todo">待補</span></dd></dl>
+        <dl><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>時間</dt><dd>19:00–21:00</dd><dt>費用</dt><dd>160 元</dd></dl>
       </div>
     </div>
-    <div class="two">
-      <div class="panel">
-        <h3>臨打團特色</h3>
-        <ul class="perks">
-          <li>季繳費用便宜，名額優先保留</li>
-          <li>累積參加次數，兌換不同獎品（例：集點送紀念衫）</li>
-          <li>商品優惠訊息，社群優先曝光</li>
-          <li>工商服務交流，各行各業互惠</li>
-          <li>行充免費借用，消除電量焦慮</li>
-          <li>現場收拍服務，省下取拍時間</li>
-        </ul>
-      </div>
-      <div class="panel">
+    <h3 style="margin-top:8px">臨打團特色</h3>
+    <ul class="features">
+          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>季繳優惠</b><span>費用更便宜，名額優先保留</span></li>
+          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><b>集點換獎品</b><span>累積參加次數，兌換不同獎品，例如紀念衫</span></li>
+          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></span><b>商品優惠</b><span>優惠訊息在社群優先公布</span></li>
+          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></span><b>工商交流</b><span>各行各業的球友互相介紹</span></li>
+          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M13 7l-3 5h4l-3 5"/></svg></span><b>行充免費借</b><span>打球不怕手機沒電</span></li>
+          <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="5" ry="6"/><path d="M12 14v8M9 5h6M8 8h8M9 11h6"/></svg></span><b>現場收拍</b><span>球拍直接在球場交給我們穿線</span></li>
+    </ul>
+    <div class="panel signup">
+      <div>
         <h3>怎麼報名</h3>
         <p style="margin:0 0 16px">用 LINE 登入臨打團報名系統就能報名，也能查自己的點數。LINE 官方帳號選單的「臨打團」頁也找得到。沒辦法來的話，前一天私訊說一聲～</p>
-        <div class="cta-row"><a class="btn btn-main" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a><a class="btn btn-line" href="#line">加入 LINE 官方帳號</a></div>
       </div>
+      <div class="cta-row"><a class="btn btn-main" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a><a class="btn btn-line" href="#line">加入 LINE 官方帳號</a></div>
     </div>
   </section>
 
@@ -327,11 +341,11 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
     <div class="biz">
       <span class="banner">嘉友體育臨打團｜球友專屬</span>
       <h2>免費工商服務</h2>
-      <p class="lead">你的專業，讓全團球友都看見。不限季打，免費刊登，長期開放。</p>
+      <p class="lead">你的專業，讓全團球友都看見。臨打團球友不限季打，都能免費刊登，長期開放。</p>
       <ol class="steps three">
         <li><b>用 LINE 登入</b><span>登入臨打團報名系統</span></li>
         <li><b>填上你的服務</b><span>到「工商服務」寫下你做什麼</span></li>
-        <li><b>馬上刊登</b><span>輸入完，全團球友都看得到</span></li>
+        <li><b>審核後刊登</b><span>我們確認內容後就會刊登，全團球友都看得到</span></li>
       </ol>
       <ul class="chips" aria-label="例如"><li>洗車</li><li>咖啡</li><li>音樂</li><li>美髮</li><li>你的服務</li></ul>
       <div class="cta-row" style="margin-top:20px"><a class="btn btn-accent" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">用 LINE 登入報名系統</a></div>
@@ -345,9 +359,9 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
     <h2>羽技非凡教學</h2>
     <p class="lead">想從頭學好基本動作，或是卡在某個技術想突破，都可以找我們。</p>
     <div class="sessions trio">
-      <div class="session"><span class="day">團課</span><span>跟一群球友一起練，固定時間上課</span></div>
-      <div class="session"><span class="day">營隊</span><span>集中幾天密集練習，適合想快速進步的球友</span></div>
-      <div class="session"><span class="day">個別指導</span><span>一對一針對你的問題調整，預約制</span></div>
+      <a class="session link" href="lessons/"><span class="day">團課</span><span class="when">每週末</span><span>成人組、兒童組，跟一群球友一起練</span><span class="more">看上課須知 →</span></a>
+      <div class="session"><span class="day">營隊</span><span class="when">寒暑假</span><span>國小到國中的學生，假期集中練習</span></div>
+      <div class="session"><span class="day">個別指導</span><span class="when">幫你媒合教練</span><span>想一對一上課，我們幫你找適合的教練</span></div>
     </div>
     <div class="cta-row">
       <a class="btn btn-main" href="lessons/">團體班上課須知</a>
@@ -359,7 +373,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
   <section class="block wrap" id="school">
     <div class="eyebrow">BADMINTON SCHOOL</div>
     <h2>羽球小學堂</h2>
-    <p class="lead">小猴教練用短影片講清楚羽球觀念，一次一個重點，在家也能學。</p>
+    <p class="lead">小猴教練用短影片分享羽球相關的小知識，輕鬆看、長知識。想學球技和戰術，歡迎來上<a href="lessons/">羽技非凡的課</a>。</p>
     <div class="cta-row">
       <span class="todo">待補：羽球小學堂的 IG／YouTube 連結</span>
     </div>
@@ -412,7 +426,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // sections rise in as they scroll into view
-  const sel = "section.block .eyebrow, section.block h2, section.block .lead, .card, .steps li, .session, .panel, .biz .chips, .shop .wrap > *";
+  const sel = "section.block .eyebrow, section.block h2, section.block .lead, .card, .steps li, .session, .panel, .features li, .brands li, .biz .chips, .shop .wrap > *";
   const els = [...document.querySelectorAll(sel)];
   if (!reduce && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {

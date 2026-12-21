@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#153535">
+<meta name="theme-color" content="#1F4E9E">
 <title>嘉友體育｜嘉義羽球</title>
 <meta name="description" content="嘉友體育：嘉義羽球店，穿線、嘉友體育臨打團、羽技非凡教學、羽球小學堂，一個地方都找得到。">
 <style>
 /* Font: subset of LINE Seed TW (SIL OFL, see fonts/OFL-LICENSE.txt), renamed because it is a modified version.
-   Layout: one column, phone first. Teal top band with nav, then one section per service; the shop card closes the page. */
+   Layout: one page, phone first. Blue court hero, then one anchored section per service; sections rise in as you scroll. */
 @font-face { font-family: 'Jiayou Seed'; src: url('fonts/lineseed-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Jiayou Seed'; src: url('fonts/lineseed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Jiayou Seed'; src: url('fonts/lineseed-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 :root {
-  /* palette from the LINE rich menu: deep green, coral, mint, mist blue, cream */
-  --jy-main: #153535;
-  --jy-accent: #F46F4A;
-  --jy-accent-soft: #F9B49F;
-  --jy-ink: #153535;
-  --jy-bg: #C8E5D0;
-  --jy-blue: #D4E5EB;
-  --jy-cream: #F8F4EC;
+  /* palette from the 免費工商服務 poster: court blue, yellow, navy */
+  --jy-main: #1F4E9E;
+  --jy-accent: #F5B700;
+  --jy-accent-soft: #FFE08A;
+  --jy-ink: #0F2147;
+  --jy-bg: #E8EEF8;
+  --jy-blue: #CFD9EA;
+  --jy-line: #3C65AA;
+  --jy-cream: #F6F8FC;
   --jy-white: #FFFFFF;
-  --jy-muted: #4D6363;
+  --jy-muted: #4A5878;
   --font: 'Jiayou Seed', 'LINE Seed TW', 'LINESeedTW', 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   color-scheme: light;
 }
@@ -35,23 +36,37 @@ img, svg { max-width: 100%; }
 .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 
 /* nav */
-.nav { position: sticky; top: 0; z-index: 10; background: var(--jy-main); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.nav { position: sticky; top: 0; z-index: 10; background: var(--jy-main); color: #fff; padding-top: env(safe-area-inset-top, 0px); transition: box-shadow .3s ease; }
+.nav.scrolled { box-shadow: 0 4px 18px rgba(15,33,71,.35); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
 .brand { font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
 .nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .nav-links::-webkit-scrollbar { display: none; }
-.nav-links a { text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 10px; border-radius: 8px; white-space: nowrap; }
+.nav-links a { position: relative; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 10px; border-radius: 8px; white-space: nowrap; }
+.nav-links a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--jy-accent); transform: scaleX(0); transition: transform .3s ease; }
+.nav-links a.active::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--jy-accent-soft); }
 .nav-links a:hover, .nav-links a:focus-visible { background: rgba(255,255,255,.14); }
 
 /* hero */
-.hero { background: var(--jy-main); color: #fff; overflow: hidden; }
+.hero { background: var(--jy-main); color: #fff; overflow: hidden; position: relative; }
+.court { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; }
+.hero .anim { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero .anim:nth-child(2) { animation-delay: .12s; } .hero .anim:nth-child(3) { animation-delay: .24s; } .hero .anim:nth-child(4) { animation-delay: .36s; }
+.hero-art { animation: rise 1s .3s cubic-bezier(.2,.7,.2,1) both; }
+.hero-art .shuttle { animation: bob 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes bob { 50% { translate: -10px -8px; } }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; padding-block: 40px 56px; }
 .tag { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 14px; padding: 4px 14px; border-radius: 8px; }
 .hero h1 { font-weight: 800; font-size: clamp(34px, 7vw, 56px); line-height: 1.2; margin: 16px 0 12px; letter-spacing: .02em; text-wrap: balance; }
 .hero p { color: var(--jy-accent-soft); font-weight: 700; font-size: clamp(17px, 3.6vw, 21px); margin: 0 0 28px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; border: 2px solid transparent; }
+.btn { transition: transform .2s ease, filter .2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; border: 2px solid transparent; }
 .btn-accent { background: var(--jy-accent); color: var(--jy-ink); }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn:active { transform: translateY(0); }
 .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
 .btn-main { background: var(--jy-main); color: #fff; }
 .btn-line { border-color: var(--jy-main); color: var(--jy-main); background: #fff; }
@@ -61,7 +76,8 @@ img, svg { max-width: 100%; }
 /* quick cards */
 .quick { margin-top: -28px; position: relative; }
 .quick .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.card { display: grid; gap: 4px; background: #fff; border: 2px solid var(--jy-blue); border-radius: 16px; padding: 16px; text-decoration: none; box-shadow: 0 6px 20px rgba(11,46,49,.08); }
+.card { display: grid; gap: 4px; background: #fff; border: 2px solid var(--jy-blue); border-radius: 16px; padding: 16px; text-decoration: none; box-shadow: 0 6px 20px rgba(15,33,71,.10); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15,33,71,.16); border-color: var(--jy-accent); }
 .card b { font-weight: 800; font-size: 17px; color: var(--jy-main); }
 .card span { font-size: 14px; color: var(--jy-muted); }
 .card .ico { width: 36px; height: 36px; }
@@ -102,18 +118,35 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 .perks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--jy-main); }
 .perks li::after { content: ""; position: absolute; left: 6px; top: calc(.45em + 4px); width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 
+/* scroll reveal (added by script, so content shows without it) */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 9;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--jy-accent); color: var(--jy-ink); font: 800 20px/1 var(--font);
+  box-shadow: 0 6px 18px rgba(15,33,71,.3); cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.steps.three { grid-template-columns: repeat(3, 1fr); }
+.biz { background: var(--jy-main); color: #fff; border-radius: 24px; padding: 28px 24px; position: relative; overflow: hidden; }
+.biz h2 { color: #fff; }
+.biz .lead { color: var(--jy-accent-soft); font-weight: 700; }
+.biz .steps li { background: #fff; color: var(--jy-ink); }
+.biz .steps li::before { background: var(--jy-accent); color: var(--jy-ink); }
+.biz .chips li { background: rgba(255,255,255,.14); color: #fff; }
+.biz .note { color: rgba(255,255,255,.75); }
+.banner { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 800; padding: 6px 16px; border-radius: 10px; margin-bottom: 16px; }
+
 /* placeholders for info still to come */
-.todo { display: inline-block; border: 2px dashed var(--jy-accent); color: #B0472C; background: #FFF4F0; border-radius: 8px; padding: 0 8px; font-size: 14px; font-weight: 700; }
+.todo { display: inline-block; border: 2px dashed #D64545; color: #B03030; background: #FFF4F4; border-radius: 8px; padding: 0 8px; font-size: 14px; font-weight: 700; }
 
 /* shop */
-.shop { background: var(--jy-main); color: #fff; margin-top: 56px; }
+.shop { background: var(--jy-ink); color: #fff; margin-top: 56px; }
 .shop .wrap { padding-block: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .shop h2 { color: #fff; }
 .shop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
 .shop dt { color: var(--jy-accent-soft); font-weight: 700; }
 .shop dd { margin: 0; }
 .shop .cta-row { margin-top: 20px; }
-.foot { background: #0F2828; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.75); font-size: 14px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.foot { background: #0A1733; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.75); font-size: 14px; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .foot .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 18px; }
 .foot i { font-style: normal; color: var(--jy-accent); }
 
@@ -124,10 +157,18 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
   .quick .grid, .sessions { grid-template-columns: 1fr 1fr; }
   .sessions.trio { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
+  .steps.three { grid-template-columns: 1fr; }
   .two, .shop .wrap, .perks { grid-template-columns: 1fr; }
 }
-@media (max-width: 380px) {
-  .nav-links a { padding: 10px 6px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .anim, .hero-art, .hero-art .shuttle { animation: none; }
+  .reveal, .card, .btn, .nav-links a::after { transition: none; }
+}
+@media (max-width: 430px) {
+  .brand { font-size: 18px; gap: 6px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 10px 7px; font-size: 14px; }
+  .nav-links a::after { left: 7px; right: 7px; }
 }
 </style>
 </head>
@@ -136,12 +177,13 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="嘉友體育 回到最上面">
-      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h36l-8 30H22z" fill="#fff"/><path d="M24 8l4 30M32 8v30M40 8l-4 30" stroke="#153535" stroke-width="3" opacity=".5"/><path d="M22 38h20v6a10 10 0 0 1-20 0z" fill="#F46F4A"/></svg>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h36l-8 30H22z" fill="#fff"/><path d="M24 8l4 30M32 8v30M40 8l-4 30" stroke="#1F4E9E" stroke-width="3" opacity=".5"/><path d="M22 38h20v6a10 10 0 0 1-20 0z" fill="#F5B700"/></svg>
       嘉友體育
     </a>
     <nav class="nav-links" aria-label="主選單">
       <a href="#stringing">穿線</a>
       <a href="#club">臨打團</a>
+      <a href="#biz">工商</a>
       <a href="#lessons">教學</a>
       <a href="#shop">店面</a>
     </nav>
@@ -150,12 +192,18 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 
 <main id="top">
   <section class="hero">
+    <svg class="court" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#3C65AA" stroke-width="4">
+        <path d="M250 120h500l170 480H80z"/><path d="M300 120l-120 480M700 120l120 480"/>
+        <path d="M215 220h570M170 350h660M500 120v100M500 350v250M120 470h760"/>
+      </g>
+    </svg>
     <div class="wrap">
       <div>
-        <span class="tag">嘉義羽球</span>
-        <h1>打羽球的大小事，<br>來嘉友就對了</h1>
-        <p>穿線・臨打・教學，一個地方都找得到</p>
-        <div class="cta-row">
+        <span class="tag anim">嘉義羽球</span>
+        <h1 class="anim">打羽球的大小事，<br>來嘉友就對了</h1>
+        <p class="anim">穿線・臨打・教學，一個地方都找得到</p>
+        <div class="cta-row anim">
           <a class="btn btn-accent" href="#line">加入 LINE 官方帳號</a>
           <a class="btn btn-ghost" href="#shop">店面在哪</a>
         </div>
@@ -169,15 +217,15 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
           </g>
           <ellipse cx="0" cy="0" rx="90" ry="120" fill="none" stroke="#fff" stroke-width="14"/>
           <path d="M0 120v80" stroke="#fff" stroke-width="12"/>
-          <rect x="-13" y="196" width="26" height="84" rx="8" fill="#F46F4A"/>
+          <rect x="-13" y="196" width="26" height="84" rx="8" fill="#F5B700"/>
         </g>
-        <g stroke="#F46F4A" stroke-width="10" stroke-linecap="round">
+        <g stroke="#F5B700" stroke-width="10" stroke-linecap="round">
           <path d="M20 250h90" opacity=".9"/><path d="M36 280h64" opacity=".7"/><path d="M52 310h40" opacity=".5"/>
         </g>
-        <g transform="translate(140 282) rotate(-100) scale(1.1)">
+        <g class="shuttle" transform="translate(140 282) rotate(-100) scale(1.1)">
           <path d="M-32 -60h64l-14 62h-36z" fill="#fff"/>
-          <path d="M-16 -60l8 62M0 -60v62M16 -60l-8 62" stroke="#153535" stroke-width="2.4" opacity=".5"/>
-          <rect x="-20" y="0" width="40" height="12" rx="3" fill="#F46F4A"/><path d="M-20 12q20 40 40 0z" fill="#F46F4A"/>
+          <path d="M-16 -60l8 62M0 -60v62M16 -60l-8 62" stroke="#1F4E9E" stroke-width="2.4" opacity=".5"/>
+          <rect x="-20" y="0" width="40" height="12" rx="3" fill="#F5B700"/><path d="M-20 12q20 40 40 0z" fill="#F5B700"/>
         </g>
       </svg>
     </div>
@@ -186,19 +234,19 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
   <div class="quick wrap">
     <div class="grid">
       <a class="card" href="#stringing">
-        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="15" rx="10" ry="13" fill="none" stroke="#153535" stroke-width="3"/><path d="M14 9v12M20 4v22M26 9v12M11 12h18M11 18h18" stroke="#153535" stroke-width="1.5"/><path d="M20 28v9" stroke="#F46F4A" stroke-width="4" stroke-linecap="round"/></svg>
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="15" rx="10" ry="13" fill="none" stroke="#1F4E9E" stroke-width="3"/><path d="M14 9v12M20 4v22M26 9v12M11 12h18M11 18h18" stroke="#1F4E9E" stroke-width="1.5"/><path d="M20 28v9" stroke="#F5B700" stroke-width="4" stroke-linecap="round"/></svg>
         <b>穿線服務</b><span>LINE 通知取拍</span>
       </a>
       <a class="card" href="#club">
-        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="12" r="5" fill="#153535"/><circle cx="27" cy="12" r="5" fill="#153535"/><path d="M4 34c0-7 4-12 9-12s9 5 9 12M18 34c0-7 4-12 9-12s9 5 9 12" fill="#153535"/><circle cx="34" cy="5" r="3" fill="#F46F4A"/></svg>
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="12" r="5" fill="#1F4E9E"/><circle cx="27" cy="12" r="5" fill="#1F4E9E"/><path d="M4 34c0-7 4-12 9-12s9 5 9 12M18 34c0-7 4-12 9-12s9 5 9 12" fill="#1F4E9E"/><circle cx="34" cy="5" r="3" fill="#F5B700"/></svg>
         <b>嘉友體育臨打團</b><span>一個人來也 OK</span>
       </a>
       <a class="card" href="#lessons">
-        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#153535" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="none" stroke="#153535" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#F46F4A"/></svg>
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#1F4E9E" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="none" stroke="#1F4E9E" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#F5B700"/></svg>
         <b>羽技非凡教學</b><span>團課・營隊・個別指導</span>
       </a>
       <a class="card" href="#school">
-        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="22" rx="4" fill="none" stroke="#153535" stroke-width="3"/><path d="M17 14l9 5-9 5z" fill="#F46F4A"/><path d="M13 35h14" stroke="#153535" stroke-width="3" stroke-linecap="round"/></svg>
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="22" rx="4" fill="none" stroke="#1F4E9E" stroke-width="3"/><path d="M17 14l9 5-9 5z" fill="#F5B700"/><path d="M13 35h14" stroke="#1F4E9E" stroke-width="3" stroke-linecap="round"/></svg>
         <b>羽球小學堂</b><span>看影片學打球</span>
       </a>
     </div>
@@ -274,6 +322,23 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
     </div>
   </section>
 
+  <!-- 工商服務 -->
+  <section class="block wrap" id="biz">
+    <div class="biz">
+      <span class="banner">嘉友體育臨打團｜球友專屬</span>
+      <h2>免費工商服務</h2>
+      <p class="lead">你的專業，讓全團球友都看見。不限季打，免費刊登，長期開放。</p>
+      <ol class="steps three">
+        <li><b>用 LINE 登入</b><span>登入臨打團報名系統</span></li>
+        <li><b>填上你的服務</b><span>到「工商服務」寫下你做什麼</span></li>
+        <li><b>馬上刊登</b><span>輸入完，全團球友都看得到</span></li>
+      </ol>
+      <ul class="chips" aria-label="例如"><li>洗車</li><li>咖啡</li><li>音樂</li><li>美髮</li><li>你的服務</li></ul>
+      <div class="cta-row" style="margin-top:20px"><span class="todo" style="background:#fff">待補：臨打團報名系統網址</span></div>
+      <p class="note">免責聲明：工商服務內容由球友自行提供，嘉友體育臨打團僅提供刊登空間，不保證內容正確，也不參與任何交易；消費或合作前請自行確認，糾紛由雙方自行處理。</p>
+    </div>
+  </section>
+
   <!-- 教學 -->
   <section class="block wrap" id="lessons">
     <div class="eyebrow">LESSONS</div>
@@ -339,8 +404,50 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
     </div>
   </div>
 </section>
+<button class="totop" type="button" aria-label="回到最上面">↑</button>
 <footer class="foot">
   <div class="wrap"><span>嘉友體育</span><span><i>●</i> 嘉義羽球</span></div>
 </footer>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // sections rise in as they scroll into view
+  const sel = "section.block .eyebrow, section.block h2, section.block .lead, .card, .steps li, .session, .panel, .biz .chips, .shop .wrap > *";
+  const els = [...document.querySelectorAll(sel)];
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => {
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 80 + "ms";
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  }
+  // nav: highlight the section on screen, shadow once scrolled, back-to-top button
+  const nav = document.querySelector(".nav"), top = document.querySelector(".totop");
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const y = scrollY;
+    nav.classList.toggle("scrolled", y > 8);
+    top.classList.toggle("show", y > innerHeight * 0.8);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === cur));
+    if (cur < 0) links[0].parentElement.scrollLeft = 0;
+    else { // keep the active link visible in the scrollable nav on phones
+      const a = links[cur], bar = a.parentElement;
+      if (a.offsetLeft < bar.scrollLeft || a.offsetLeft + a.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = a.offsetLeft - 8;
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  top.onclick = () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+})();
+</script>
 </body>
 </html>

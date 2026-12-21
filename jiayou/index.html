@@ -149,6 +149,14 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 .session.link:hover { transform: translateY(-4px); border-color: var(--jy-accent); }
 .session .more { font-weight: 800; color: var(--jy-main); font-size: 14px; }
 
+.social svg { width: 20px; height: 20px; flex: none; }
+.sessions.club3 { grid-template-columns: repeat(3, 1fr); }
+.soc { display: flex; gap: 6px; }
+.soc a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #fff; transition: background .2s ease; }
+.soc a:hover { background: var(--jy-accent); color: var(--jy-ink); }
+.soc svg { width: 20px; height: 20px; }
+.foot .wrap { align-items: center; }
+
 /* placeholders for info still to come */
 .todo { display: inline-block; border: 2px dashed #D64545; color: #B03030; background: #FFF4F4; border-radius: 8px; padding: 0 8px; font-size: 14px; font-weight: 700; }
 
@@ -174,6 +182,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
   .steps.three { grid-template-columns: 1fr; }
   .two, .shop .wrap, .perks, .signup { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
+  .sessions.club3 { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .anim, .hero-art, .hero-art .shuttle { animation: none; }
@@ -219,7 +228,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
         <h1 class="anim">打羽球的大小事，<br>來嘉友就對了</h1>
         <p class="anim">穿線・臨打・教學，一個地方都找得到</p>
         <div class="cta-row anim">
-          <a class="btn btn-accent" href="#line">加入 LINE 官方帳號</a>
+          <a class="btn btn-accent" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">加入 LINE 官方帳號</a>
           <a class="btn btn-ghost" href="#shop">店面在哪</a>
         </div>
       </div>
@@ -299,8 +308,8 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
   <section class="block wrap club" id="club">
     <div class="eyebrow">PICKUP GAMES</div>
     <h2>嘉友體育臨打團</h2>
-    <p class="lead">新手友善，一個人來也 OK！每週固定四個場次，挑你方便的時間來打。</p>
-    <div class="sessions">
+    <p class="lead">新手友善，一個人來也 OK！每週固定三個場次，挑你方便的時間來打。</p>
+    <div class="sessions club3">
       <div class="session">
         <span class="day">週二</span><span class="place">國民場</span><span class="level">初階・中階</span>
         <dl><dt>地點</dt><dd>國民運動中心</dd><dt>時間</dt><dd>20:00–22:00</dd><dt>費用</dt><dd>180 元</dd></dl>
@@ -308,10 +317,6 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
       <div class="session">
         <span class="day">週四</span><span class="place">湖美場</span><span class="level">中階</span>
         <dl><dt>地點</dt><dd>湖美羽球館</dd><dt>時間</dt><dd>20:00–22:00</dd><dt>費用</dt><dd>180 元</dd></dl>
-      </div>
-      <div class="session">
-        <span class="day">週六</span><span class="place">國民場</span><span class="level">初階</span>
-        <dl><dt>地點</dt><dd>國民運動中心</dd><dt>時間</dt><dd><span class="todo">待補</span></dd><dt>費用</dt><dd><span class="todo">待補</span></dd></dl>
       </div>
       <div class="session">
         <span class="day">週日</span><span class="place">林森場</span><span class="level">初階</span>
@@ -365,7 +370,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
     </div>
     <div class="cta-row">
       <a class="btn btn-main" href="lessons/">團體班上課須知</a>
-      <a class="btn btn-line" href="#line">私訊詢問</a>
+      <a class="btn btn-line" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 私訊詢問</a>
     </div>
   </section>
 
@@ -375,17 +380,23 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
     <h2>羽球小學堂</h2>
     <p class="lead">小猴教練用短影片分享羽球相關的小知識，輕鬆看、長知識。想學球技和戰術，歡迎來上<a href="lessons/">羽技非凡的課</a>。</p>
     <div class="cta-row">
-      <span class="todo">待補：羽球小學堂的 IG／YouTube 連結</span>
+      <a class="btn btn-main social" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg>到 Facebook 看</a>
+      <a class="btn btn-line social" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>到 Instagram 看</a>
     </div>
   </section>
 
   <!-- LINE -->
   <section class="block wrap" id="line">
     <div class="panel" style="background:var(--jy-main);color:#fff;display:grid;gap:12px">
-      <h2 style="color:#fff;margin:0">加入嘉友體育 LINE 官方帳號</h2>
+      <h2 style="color:#fff;margin:0">加入 LINE、追蹤我們</h2>
       <p style="margin:0;color:var(--jy-accent-soft);font-weight:700">穿線完成通知、查穿線紀錄、臨打團社群、課程資訊，都在這裡。</p>
+      <div class="cta-row" style="align-items:center">
+        <a class="btn btn-accent social" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg>加入好友</a>
+        <span style="font-weight:700">LINE ID：@068dbulf</span>
+      </div>
       <div class="cta-row">
-        <span class="todo" style="background:#fff">待補：LINE 官方帳號 ID 或加好友連結</span>
+        <a class="btn btn-ghost social" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg>Facebook 粉專</a>
+        <a class="btn btn-ghost social" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
       </div>
     </div>
   </section>
@@ -399,7 +410,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
       <h2>店面資訊</h2>
       <dl>
         <dt>地址</dt><dd>嘉義市青年街27號</dd>
-        <dt>營業</dt><dd>週一到週五 12:30–19:30<br>週日 12:30–18:30<br><span class="todo" style="background:#fff">待補：週六有沒有營業</span></dd>
+        <dt>營業</dt><dd>週一到週五 12:30–19:30<br>週六 公休<br>週日 12:30–18:30</dd>
         <dt>電話</dt><dd><a href="tel:052369008">05-236-9008</a></dd>
       </dl>
       <div class="cta-row">
@@ -420,7 +431,7 @@ h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
 </section>
 <button class="totop" type="button" aria-label="回到最上面">↑</button>
 <footer class="foot">
-  <div class="wrap"><span>嘉友體育・<a href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener">Facebook 粉專</a></span><span><i>●</i> 嘉義羽球</span></div>
+  <div class="wrap"><span>嘉友體育</span><span class="soc"><a href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener" aria-label="LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg></a><a href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener" aria-label="Facebook 粉專"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a></span></div>
 </footer>
 <script>
 (() => {

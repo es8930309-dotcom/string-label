@@ -89,6 +89,9 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('🏸 穿線系統')
     .addItem('球拍完成，通知客人（選取的列）', 'menuReady')
     .addSeparator()
+    .addItem('比對舊紀錄（找出可能是誰的）', 'suggestOldRecords')
+    .addItem('套用比對結果（寫入手機）', 'applySuggestions')
+    .addSeparator()
     .addItem('刪除重複的穿線紀錄', 'removeDuplicates')
     .addItem('重新設定（更新程式後執行）', 'setup')
     .addToUi();
@@ -365,6 +368,7 @@ function bindPhone(uid, phone) {
         'LINE userId': uid, '綁定時間': now(),
       });
     }
+    try { suggestOldRecords(phone); } catch (err) { console.error(err); } // mark this customer's old records for the shop to confirm
     const done = `綁定完成 ✅\n手機：${maskPhone(phone)}\n\n球拍穿好時會用 LINE 通知您。\n以後輸入手機號碼，或按選單的「穿線紀錄」，都能查詢。`;
     const hist = myHistory({ '手機': phone });
     return hist.indexOf('📋') === 0 ? done + '\n\n' + hist : done;
@@ -648,4 +652,60 @@ function removeDuplicates() {
   if (ok !== ui.Button.YES) return;
   withLock(() => extra.map((r) => r._row).sort((a, b) => b - a).forEach((row) => t.sh.deleteRow(row)));
   ui.alert(`已刪除 ${extra.length} 筆重複紀錄。`);
+}
+
+// ---------- old records without a phone number ----------
+/**
+ * 舊的穿線紀錄只有末三碼或名字、沒有手機時，找出「可能是哪位已綁定的客人」，寫在「建議手機」欄。
+ * 只有剛好一位客人符合才寫手機；好幾位符合就寫「多位：…」讓店家自己判斷。不會直接改「手機」欄。
+ * onlyPhone：只比對這位客人（綁定時自動跑）。從選單執行時比對全部。
+ */
+function suggestOldRecords(onlyPhone) {
+  onlyPhone = typeof onlyPhone === 'string' ? onlyPhone : '';
+  let t = table(SHEET_RECORDS, R_HEAD);
+  if (t.h.indexOf('建議手機') < 0) {
+    t.sh.getRange(1, t.h.length + 1).setValue('建議手機').setFontWeight('bold');
+    t = table(SHEET_RECORDS, R_HEAD);
+  }
+  const custs = table(SHEET_CUSTOMERS, C_HEAD).rows.filter((c) => c['手機']);
+  let one = 0, many = 0, none = 0;
+  t.rows.forEach((r) => {
+    if (r['手機']) return;
+    const name = String(r['標籤名字'] || '').trim();
+    if (!name) return;
+    const hit = /^\d{3}$/.test(name) ? custs.filter((c) => c['末三碼'] === name) : custs.filter((c) => isExact(c, name));
+    if (onlyPhone && !hit.some((c) => c['手機'] === onlyPhone)) return;
+    let v = '';
+    if (hit.length === 1) { v = hit[0]['手機']; one++; }
+    else if (hit.length > 1) { v = '多位：' + hit.map((c) => `${customerName(c)} ${c['手機']}`).join('、'); many++; }
+    else none++;
+    if (v !== (r['建議手機'] || '')) updateRow(t, r, { '建議手機': v });
+  });
+  if (!onlyPhone) {
+    SpreadsheetApp.getUi().alert('比對完成',
+      `可以直接對上：${one} 筆（「建議手機」欄已填好）\n` +
+      `好幾位客人都符合：${many} 筆（請自己判斷，把正確的手機填進「建議手機」）\n` +
+      `還找不到：${none} 筆（客人還沒綁定 LINE，之後綁定會自動再比對）\n\n` +
+      '確認「建議手機」都沒問題後，按選單的「套用比對結果」。不對的那格先刪掉再套用。',
+      SpreadsheetApp.getUi().ButtonSet.OK);
+  }
+}
+
+/** 把「建議手機」欄是完整手機號碼的，寫進「手機」欄；名字的紀錄順便記成暱稱，之後列印會自動帶入 */
+function applySuggestions() {
+  const ui = SpreadsheetApp.getUi();
+  const n = withLock(() => {
+    const t = table(SHEET_RECORDS, R_HEAD);
+    if (t.h.indexOf('建議手機') < 0) return -1;
+    let count = 0;
+    t.rows.forEach((r) => {
+      const phone = normPhone(r['建議手機']);
+      if (!phone || r['手機']) return;
+      updateRow(t, r, { '手機': phone, '建議手機': '' });
+      if (!/^\d+$/.test(r['標籤名字'])) addAlias(phone, String(r['標籤名字']).trim());
+      count++;
+    });
+    return count;
+  });
+  ui.alert(n < 0 ? '還沒比對過，請先按「比對舊紀錄」。' : `已套用 ${n} 筆。客人在 LINE 按「穿線紀錄」就看得到了。`);
 }

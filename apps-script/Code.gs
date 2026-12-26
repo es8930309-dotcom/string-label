@@ -21,6 +21,10 @@ const welcome = () =>
   '只報名臨打的朋友，不用填。';
 const ASK_PHONE = '請輸入您的手機號碼完成綁定（10 碼，09 開頭，例如 0912345678）。';
 
+// 臨打報名（LINE 登入後選一次名字）
+const SIGNUP_URL = 'https://liff.line.me/2012739737-pAAqKAQy';
+const PLAYER_COL = '球友名字'; // 「客人」分頁的欄位，從報名系統帶過來
+
 // ---------- entry points ----------
 function doGet() {
   return ContentService.createTextOutput('OK');
@@ -94,6 +98,7 @@ function onOpen() {
     .addItem('比對舊紀錄（找出可能是誰的）', 'suggestOldRecords')
     .addItem('套用比對結果（寫入手機）', 'applySuggestions')
     .addSeparator()
+    .addItem('帶出球友名字（從報名系統）', 'menuPlayers')
     .addItem('刪除重複的穿線紀錄', 'removeDuplicates')
     .addItem('重新設定（更新程式後執行）', 'setup')
     .addToUi();
@@ -376,8 +381,75 @@ function bindPhone(uid, phone) {
     }
     const done = `綁定完成 ✅\n手機：${maskPhone(phone)}\n\n球拍穿好時會用 LINE 通知您。\n以後輸入手機號碼，或按選單的「穿線紀錄」，都能查詢。`;
     const hist = myHistory({ '手機': phone });
-    return hist.indexOf('📋') === 0 ? done + '\n\n' + hist : done;
+    const out = hist.indexOf('📋') === 0 ? done + '\n\n' + hist : done;
+    if (mine) return out; // only changed the number: no sign-up link again
+    let player = '';
+    try { player = syncPlayers()[uid] || ''; } catch (err) { console.error(err); } // never block the binding
+    return out + (player
+      ? '\n\n要報名臨打，點這裡：\n'
+      : '\n\n要報名臨打，點這裡選一次名字就好：\n') + SIGNUP_URL;
   });
+}
+
+// ---------- player names from the sign-up system ----------
+// Reads only LINE ID and 名字 from the sign-up spreadsheet, and never writes to it: phone numbers stay here.
+function readPlayers() {
+  const id = PropertiesService.getScriptProperties().getProperty('SIGNUP_SHEET_ID');
+  if (!id) return null;
+  const sh = SpreadsheetApp.openById(id).getSheetByName('LINE綁定');
+  if (!sh) throw new Error('報名試算表裡找不到「LINE綁定」分頁');
+  const v = sh.getDataRange().getDisplayValues();
+  const u = v[0].indexOf('LINE ID'), n = v[0].indexOf('名字');
+  if (u < 0 || n < 0) throw new Error('「LINE綁定」分頁找不到「LINE ID」或「名字」欄');
+  const out = {};
+  v.slice(1).forEach((r) => { if (r[u].trim()) out[r[u].trim()] = r[n].trim(); });
+  return out;
+}
+
+/** 把報名系統選的名字寫進「客人」分頁的「球友名字」欄，回傳 { LINE ID: 名字 } */
+function syncPlayers() {
+  const players = readPlayers();
+  if (!players) return {};
+  let t = table(SHEET_CUSTOMERS, C_HEAD);
+  if (t.h.indexOf(PLAYER_COL) < 0) {
+    t.sh.getRange(1, t.h.length + 1).setValue(PLAYER_COL).setFontWeight('bold');
+    t = table(SHEET_CUSTOMERS, C_HEAD);
+  }
+  t.rows.forEach((c) => {
+    const name = players[c['LINE userId']] || '';
+    if (name !== (c[PLAYER_COL] || '')) updateRow(t, c, { [PLAYER_COL]: name });
+  });
+  return players;
+}
+
+// customers often pick their name after binding: refresh when the shop looks someone up, at most every 10 minutes
+function refreshPlayers() {
+  const cache = CacheService.getScriptCache();
+  if (cache.get('players')) return;
+  cache.put('players', '1', 600);
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
+  try { syncPlayers(); } catch (err) { console.error(err); } finally { lock.releaseLock(); }
+}
+
+function menuPlayers() {
+  const ui = SpreadsheetApp.getUi();
+  const props = PropertiesService.getScriptProperties();
+  try {
+    if (!props.getProperty('SIGNUP_SHEET_ID')) {
+      const ans = ui.prompt('第一次使用', '請貼上臨打團報名試算表的網址：', ui.ButtonSet.OK_CANCEL);
+      if (ans.getSelectedButton() !== ui.Button.OK) return;
+      const m = ans.getResponseText().match(/\/d\/([\w-]{20,})/);
+      if (!m) throw new Error('這不像試算表的網址，請重新複製一次');
+      props.setProperty('SIGNUP_SHEET_ID', m[1]);
+      try { readPlayers(); } catch (err) { props.deleteProperty('SIGNUP_SHEET_ID'); throw err; }
+    }
+    withLock(syncPlayers);
+    const n = table(SHEET_CUSTOMERS, C_HEAD).rows.filter((c) => c[PLAYER_COL]).length;
+    ui.alert(`完成：${n} 位客人有球友名字，寫在「${SHEET_CUSTOMERS}」分頁的「${PLAYER_COL}」欄。\n之後會自動更新。`);
+  } catch (err) {
+    ui.alert(String(err.message || err));
+  }
 }
 
 function myRackets(cust) {
@@ -402,7 +474,7 @@ function myHistory(cust) {
 function handleApi(action, b) {
   switch (action) {
     case 'ping': return { shop: CONFIG.SHOP_NAME };
-    case 'lookup': return { customers: lookup(b.q) };
+    case 'lookup': refreshPlayers(); return { customers: lookup(b.q) };
     case 'create': return withLock(() => createRecord(b));
     case 'list': return { records: listOpen() };
     case 'ready': return withLock(() => markReady(b.id, b.phone));
@@ -423,7 +495,8 @@ function isExact(c, q) {
 }
 
 function custOut(c, q) {
-  return { phone: c['手機'], name: customerName(c), bound: !!c['LINE userId'], exact: isExact(c, q || '') };
+  const player = c[PLAYER_COL], name = customerName(c);
+  return { phone: c['手機'], name: player && player !== name ? `${name}（${player}）` : name, bound: !!c['LINE userId'], exact: isExact(c, q || '') };
 }
 
 function lookup(q) {
@@ -433,7 +506,8 @@ function lookup(q) {
   const hit = /^\d{3}$/.test(q)
     ? rows.filter((c) => c['末三碼'] === q)
     : rows.filter((c) => isExact(c, q) || aliasesOf(c).some((a) => a.indexOf(q) >= 0) ||
-        customerName(c).indexOf(q) >= 0 || String(c['LINE名稱']).indexOf(q) >= 0);
+        customerName(c).indexOf(q) >= 0 || String(c['LINE名稱']).indexOf(q) >= 0 ||
+        String(c[PLAYER_COL] || '').indexOf(q) >= 0);
   hit.sort((a, b) => isExact(b, q) - isExact(a, q));
   return hit.slice(0, 10).map((c) => custOut(c, q));
 }

@@ -16,7 +16,8 @@ const MENU = { RACKET: '我的球拍', HISTORY: '穿線紀錄', CHANGE: '修改�
 const welcome = () =>
   `歡迎加入${CONFIG.SHOP_NAME} 🏸\n\n` +
   '要穿線的朋友，請輸入手機號碼，例如 0912345678。\n' +
-  '球拍穿好，我會用 LINE 通知您。\n\n' +
+  '球拍穿好，我會用 LINE 通知您。\n' +
+  '號碼只用來通知取拍和查穿線紀錄。\n\n' +
   '只報名臨打的朋友，不用填。';
 const ASK_PHONE = '請輸入您的手機號碼完成綁定（10 碼，09 開頭，例如 0912345678）。';
 
@@ -373,7 +374,6 @@ function bindPhone(uid, phone) {
         'LINE userId': uid, '綁定時間': now(),
       });
     }
-    try { suggestOldRecords(phone); } catch (err) { console.error(err); } // mark this customer's old records for the shop to confirm
     const done = `綁定完成 ✅\n手機：${maskPhone(phone)}\n\n球拍穿好時會用 LINE 通知您。\n以後輸入手機號碼，或按選單的「穿線紀錄」，都能查詢。`;
     const hist = myHistory({ '手機': phone });
     return hist.indexOf('📋') === 0 ? done + '\n\n' + hist : done;
@@ -663,7 +663,7 @@ function removeDuplicates() {
 /**
  * 舊的穿線紀錄只有末三碼或名字、沒有手機時，找出「可能是哪位已綁定的客人」，寫在「建議手機」欄。
  * 只有剛好一位客人符合才寫手機；好幾位符合就寫「多位：…」讓店家自己判斷。不會直接改「手機」欄。
- * onlyPhone：只比對這位客人（綁定時自動跑）。從選單執行時比對全部。
+ * onlyPhone：只比對這位客人；不給就比對全部（從選單執行）。
  */
 function suggestOldRecords(onlyPhone) {
   onlyPhone = typeof onlyPhone === 'string' ? onlyPhone : '';

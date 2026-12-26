@@ -15,8 +15,9 @@ const MENU = { RACKET: '我的球拍', HISTORY: '穿線紀錄', CHANGE: '修改�
 
 const welcome = () =>
   `歡迎加入${CONFIG.SHOP_NAME} 🏸\n\n` +
-  '請直接輸入您的手機號碼（例如 0912345678）完成綁定。\n' +
-  '球拍穿好時，我們會用 LINE 通知您。';
+  '要穿線的朋友，請輸入手機號碼，例如 0912345678。\n' +
+  '球拍穿好，我會用 LINE 通知您。\n\n' +
+  '只報名臨打的朋友，不用填。';
 const ASK_PHONE = '請輸入您的手機號碼完成綁定（10 碼，09 開頭，例如 0912345678）。';
 
 // ---------- entry points ----------
@@ -267,6 +268,12 @@ function profileName(userId) {
   try { return lineApi('profile/' + userId, null, 'get').displayName || ''; } catch (err) { return ''; }
 }
 
+// the whole message is a number starting like a Taiwan mobile, whatever its length
+function looksLikeMobile(text) {
+  if (!/^[+\d\s()-]+$/.test(text)) return false;
+  return /^(09|9|8869|88609)\d{6,}$/.test(text.replace(/\D/g, ''));
+}
+
 function handleLineEvent(ev) {
   const uid = ev.source && ev.source.userId;
   if (!uid || (ev.source.type && ev.source.type !== 'user')) return;
@@ -333,12 +340,10 @@ function handleLineEvent(ev) {
     return;
   }
 
-  if (!cust) {
-    // remind unbound customers, but not on every message
-    if (!cache.get('nag:' + uid)) {
-      cache.put('nag:' + uid, '1', 21600);
-      reply(ev.replyToken, /\d/.test(text) ? '號碼格式不太對喔。' + ASK_PHONE : ASK_PHONE);
-    }
+  // an unbound customer mistyped a mobile number: say so. Ordinary chat gets no reminder.
+  if (!cust && looksLikeMobile(text)) {
+    reply(ev.replyToken, '號碼格式不太對喔。' + ASK_PHONE);
+    return;
   }
   // other messages: no auto reply, so the shop can chat by hand
 }

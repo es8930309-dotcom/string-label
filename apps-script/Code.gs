@@ -1,7 +1,7 @@
 /**
  * 程式碼.gs —— 嘉友體育 穿線取拍系統（Google 試算表 + LINE 官方帳號）
- * 這個檔案不用改；要改的內容都在「設定.gs」。
- * 更新程式時，只要把這個檔案整個換成新版，然後重新部署。
+ * 推到 main 就會自動上線：試算表的 Apps Script 貼的是 Loader.gs，它會自己下載這個檔案。
+ * 合併前先跑 node apps-script/test.js。新增權限（例如 DriveApp）或 onStatusEdit 以外的觸發條件，要改 Loader.gs 並請店家重貼。
  */
 // ----------------------------------------------------------------------------
 const SHEET_CUSTOMERS = '客人';
@@ -91,18 +91,26 @@ function statusRule() {
 }
 
 // ---------- spreadsheet menu (computer use) ----------
+// null = separator. Loader.gs shows at most 12 entries.
+const SHEET_MENU = [
+  ['球拍完成，通知客人（選取的列）', menuReady],
+  null,
+  ['比對舊紀錄（找出可能是誰的）', suggestOldRecords],
+  ['套用比對結果（寫入手機）', applySuggestions],
+  null,
+  ['帶出球友名字（從報名系統）', menuPlayers],
+  ['刪除重複的穿線紀錄', removeDuplicates],
+  ['重新設定（更新程式後執行）', setup],
+];
+
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('🏸 穿線系統')
-    .addItem('球拍完成，通知客人（選取的列）', 'menuReady')
-    .addSeparator()
-    .addItem('比對舊紀錄（找出可能是誰的）', 'suggestOldRecords')
-    .addItem('套用比對結果（寫入手機）', 'applySuggestions')
-    .addSeparator()
-    .addItem('帶出球友名字（從報名系統）', 'menuPlayers')
-    .addItem('刪除重複的穿線紀錄', 'removeDuplicates')
-    .addItem('重新設定（更新程式後執行）', 'setup')
-    .addToUi();
+  const menu = SpreadsheetApp.getUi().createMenu('🏸 穿線系統');
+  SHEET_MENU.forEach((m) => (m ? menu.addItem(m[0], m[1].name) : menu.addSeparator()));
+  menu.addToUi();
 }
+
+// what Loader.gs（自動更新版）uses
+const APP_EXPORTS = { doPost, onStatusEdit, menu: SHEET_MENU };
 
 function selectedRecordIds() {
   const book = SpreadsheetApp.getActiveSpreadsheet();

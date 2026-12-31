@@ -76,7 +76,8 @@ function world(opt = {}) {
 const tests = {
   '歡迎訊息說明誰要填手機'() {
     const t = world().line('follow');
-    ['要穿線的朋友', '號碼只用來通知取拍和查穿線紀錄', '只報名臨打的朋友，不用填'].forEach((x) => assert(t.includes(x), x));
+    assert(!t.includes('通知'));
+    ['想查穿線紀錄的朋友', '號碼只用來查穿線紀錄', '只報名臨打的朋友，不用填'].forEach((x) => assert(t.includes(x), x));
   },
   '沒綁定的人平常聊天不回覆，號碼打錯才提示'() {
     const w = world();
@@ -100,12 +101,15 @@ const tests = {
     assert(w.line('message', '0955555555', 'U3').endsWith('要報名臨打，點這裡：\n' + URL_));
     assert.equal(JSON.stringify(w.signup.tabs.LINE綁定.v), before);
   },
-  '勾完成會傳通知'() {
+  '勾完成只記錄，不傳 LINE（試算表、選單、標籤 App）'() {
     const w = world(), sh = w.book.tabs.穿線紀錄;
+    sh.v.push(['R2', '', '2026-12-26', '678', '', 'BG65', '24', '', '', '24p', 'FALSE', '穿線中', '', '', '']); // no phone: must not block
     w.run('onStatusEdit', { range: sh.getRange(2, 11), value: 'TRUE' });
-    assert.equal(w.sent[0].to, 'U1');
-    assert(w.sent[0].messages[0].text.includes('您的球拍穿好了'));
-    assert.equal(sh.v[1][11], '球拍完成');
+    assert.equal(w.api({ action: 'ready', id: 'R2' }).ok, true);
+    assert.deepEqual([sh.v[1][11], sh.v[2][11]], ['球拍完成', '球拍完成']);
+    assert.deepEqual(w.sent, []);
+    w.run('onStatusEdit', { range: sh.getRange(2, 11), value: 'FALSE' });
+    assert.equal(sh.v[1][11], '穿線中');
   },
   '標籤 App 要密碼'() {
     const w = world();
@@ -137,7 +141,7 @@ const tests = {
     w.run('onOpen');
     assert.deepEqual(w.menu.map((m) => m[0]), ['立即更新程式']);
     w.run('start'); w.run('onOpen');
-    assert.deepEqual(w.menu[0], ['球拍完成，通知客人（選取的列）', 'menu0']);
+    assert.deepEqual(w.menu[0], ['球拍完成（選取的列）', 'menu0']);
     assert(w.menu.length <= 13);
   },
 };

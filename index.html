@@ -290,7 +290,7 @@ summary .pill { margin-left: 6px; }
         </div>
       </div>
       <div class="field">
-        <span class="lbl">雲端紀錄（LINE 取拍系統）</span>
+        <span class="lbl">雲端紀錄（穿線系統）</span>
         <input id="apiUrl" placeholder="Apps Script 網頁應用程式網址" aria-label="Apps Script 網址" inputmode="url">
         <input id="apiKey" placeholder="店家密碼" aria-label="店家密碼" type="password">
         <div class="head"><span class="hint" id="apiResult">填好後，列印時會自動建立穿線紀錄。</span><button type="button" class="chip" id="apiTest">測試連線</button></div>
@@ -641,7 +641,7 @@ summary .pill { margin-left: 6px; }
       box.append(el("span", { className: "linked", textContent: `✅ 對應客人：${sel ? sel.name || "未命名" : ""} ${mask(selPhone)}` }));
       if (!/^\d+$/.test(q) && sel && !sel.exact) box.append(el("span", { className: "hint", textContent: `下次輸入「${q}」會自動帶入這位客人` }));
     } else {
-      box.append(el("span", { className: "unlinked", textContent: "⚪ 還沒對應客人：照樣能列印，但客人在 LINE 查不到這筆，也收不到完成通知" }));
+      box.append(el("span", { className: "unlinked", textContent: "⚪ 還沒對應客人：照樣能列印，也會存進穿線紀錄" }));
     }
     if (matches.length) {
       box.append(el("span", { className: "hint", textContent: selPhone ? "選錯了可以改點：" : "是這位客人就點他（不是就不用點）：" }));
@@ -710,28 +710,19 @@ summary .pill { margin-left: 6px; }
       card.append(el("div", { className: "order-info", textContent: [r.string, r.tension, fmtDate(r.date)].filter(Boolean).join(" · ") }));
       const actions = el("div", { className: "order-actions" });
       const note = el("div", { className: "order-sub" });
-      const b = el("button", { type: "button", textContent: "球拍完成，通知客人" });
-      b.onclick = () => ready(r, b, note, actions);
+      const b = el("button", { type: "button", textContent: "球拍完成" });
+      b.onclick = () => ready(r, b, note);
       actions.append(b);
       card.append(actions, note);
       box.append(card);
     });
   }
-  async function ready(r, btn, note, actions, phone) {
+  async function ready(r, btn, note) {
     btn.disabled = true; note.textContent = "處理中…";
     try {
-      const j = await api("ready", { id: r.id, phone });
-      if (j.needChoice) {
-        note.textContent = "末三碼有好幾位客人，請選是哪一位：";
-        actions.innerHTML = "";
-        j.candidates.forEach((c) => {
-          const b = el("button", { type: "button", className: "ghost", textContent: `${c.name || "未命名"} ${mask(c.phone)}` });
-          b.onclick = () => ready(r, b, note, actions, c.phone);
-          actions.append(b);
-        });
-        return;
-      }
-      setMsg(j.notified ? `已用 LINE 通知 ${r.name}` : `${r.name} 已改成球拍完成（${j.reason}）`, j.notified ? "ok" : "");
+      const j = await api("ready", { id: r.id });
+      if (j.needChoice) throw new Error("穿線系統還是舊版，請先到 Apps Script 重新部署");
+      setMsg(`${r.name} 已改成球拍完成`, "ok");
       loadOrders();
     } catch (e) {
       btn.disabled = false; note.textContent = "失敗：" + e.message;

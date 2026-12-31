@@ -15,9 +15,8 @@ const MENU = { RACKET: '我的球拍', HISTORY: '穿線紀錄', CHANGE: '修改�
 
 const welcome = () =>
   `歡迎加入${CONFIG.SHOP_NAME} 🏸\n\n` +
-  '要穿線的朋友，請輸入手機號碼，例如 0912345678。\n' +
-  '球拍穿好，我會用 LINE 通知您。\n' +
-  '號碼只用來通知取拍和查穿線紀錄。\n\n' +
+  '想查穿線紀錄的朋友，請輸入手機號碼，例如 0912345678。\n' +
+  '號碼只用來查穿線紀錄。\n\n' +
   '只報名臨打的朋友，不用填。';
 const ASK_PHONE = '請輸入您的手機號碼完成綁定（10 碼，09 開頭，例如 0912345678）。';
 
@@ -78,11 +77,11 @@ function setup() {
     t.rows.forEach((r, i) => { if (isReady(r['狀態'])) box.getCell(i + 1, 1).check(); });
   }
   stRange.setDataValidation(statusRule());
-  // 勾「完成」或改狀態時自動傳 LINE 通知
+  // 勾「完成」時同步狀態（2026-12-31 起不再通知客人取拍）
   const book = SpreadsheetApp.getActiveSpreadsheet();
   const has = ScriptApp.getProjectTriggers().some((tr) => tr.getHandlerFunction() === 'onStatusEdit');
   if (!has) ScriptApp.newTrigger('onStatusEdit').forSpreadsheet(book).onEdit().create();
-  book.toast('設定完成：勾選「完成」就會通知客人', '嘉友穿線系統', 8);
+  book.toast('設定完成：勾選「完成」就會記成球拍完成', '嘉友穿線系統', 8);
 }
 
 function statusRule() {
@@ -93,7 +92,7 @@ function statusRule() {
 // ---------- spreadsheet menu (computer use) ----------
 // null = separator. Loader.gs shows at most 12 entries.
 const SHEET_MENU = [
-  ['球拍完成，通知客人（選取的列）', menuReady],
+  ['球拍完成（選取的列）', menuReady],
   null,
   ['比對舊紀錄（找出可能是誰的）', suggestOldRecords],
   ['套用比對結果（寫入手機）', applySuggestions],
@@ -129,17 +128,13 @@ function selectedRecordIds() {
   return ids;
 }
 
-function readyMessage(who, res) {
-  if (res.needChoice) return `${who}：末三碼有好幾位客人，請先在「手機」欄填完整手機號碼，再試一次`;
-  return res.notified ? `${who}：已傳 LINE 通知 ✅` : `${who}：已改成球拍完成（${res.reason}）`;
-}
-
 function menuReady() {
   const ui = SpreadsheetApp.getUi();
   try {
     const out = withLock(() => selectedRecordIds().map((id) => {
       const { r } = findRecord(id);
-      return readyMessage(r['標籤名字'], markReady(id));
+      markReady(id);
+      return `${r['標籤名字']}：已改成球拍完成`;
     }));
     ui.alert('球拍完成', out.join('\n'), ui.ButtonSet.OK);
   } catch (err) {
@@ -165,13 +160,8 @@ function onStatusEdit(e) {
   try {
     if (finish) {
       const { r } = findRecord(id);
-      const res = withLock(() => markReady(id));
-      if (res.needChoice) {
-        withLock(() => markDoing(id));
-        book.toast('末三碼有好幾位客人：請先在「手機」欄填完整手機號碼，再勾一次', '沒有傳通知', 10);
-      } else {
-        book.toast(readyMessage(r['標籤名字'], res), '球拍完成', 6);
-      }
+      withLock(() => markReady(id));
+      book.toast(`${r['標籤名字']}：已改成球拍完成`, '球拍完成', 6);
     } else if (undo) {
       withLock(() => markDoing(id));
     }
@@ -272,10 +262,6 @@ function lineApi(path, payload, method) {
 function reply(token, text) {
   if (!token) return;
   lineApi('message/reply', { replyToken: token, messages: [{ type: 'text', text }] });
-}
-
-function push(userId, text) {
-  lineApi('message/push', { to: userId, messages: [{ type: 'text', text }] });
 }
 
 function profileName(userId) {
@@ -387,7 +373,7 @@ function bindPhone(uid, phone) {
         'LINE userId': uid, '綁定時間': now(),
       });
     }
-    const done = `綁定完成 ✅\n手機：${maskPhone(phone)}\n\n球拍穿好時會用 LINE 通知您。\n以後輸入手機號碼，或按選單的「穿線紀錄」，都能查詢。`;
+    const done = `綁定完成 ✅\n手機：${maskPhone(phone)}\n\n以後輸入手機號碼，或按選單的「穿線紀錄」，都能查詢。`;
     const hist = myHistory({ '手機': phone });
     const out = hist.indexOf('📋') === 0 ? done + '\n\n' + hist : done;
     if (mine) return out; // only changed the number: no sign-up link again
@@ -485,7 +471,7 @@ function handleApi(action, b) {
     case 'lookup': refreshPlayers(); return { customers: lookup(b.q) };
     case 'create': return withLock(() => createRecord(b));
     case 'list': return { records: listOpen() };
-    case 'ready': return withLock(() => markReady(b.id, b.phone));
+    case 'ready': return withLock(() => markReady(b.id));
     case 'meta': return { items: fetchMeta(b.urls) };
     default: throw new Error('未知的動作：' + action);
   }
@@ -587,34 +573,12 @@ function findRecord(id) {
   return { t, r };
 }
 
-function markReady(id, phoneIn) {
+/** 記成球拍完成。不通知客人（店家 2026-12-31 決定） */
+function markReady(id) {
   const { t, r } = findRecord(id);
-  let phone = normPhone(phoneIn) || r['手機'];
-  if (!phone) {
-    const hit = lookup(r['標籤名字']);
-    const exact = hit.filter((c) => c.exact);
-    if (exact.length === 1) phone = exact[0].phone;
-    else if (hit.length) return { needChoice: true, candidates: hit }; // even one: let the shop confirm
-  }
-  if (phone && phone !== r['手機']) updateRow(t, r, { '手機': phone });
-
-  const c = phone && table(SHEET_CUSTOMERS, C_HEAD).rows.find((x) => x['手機'] === phone);
-  let notified = false, reason = '';
-  if (!c || !c['LINE userId']) {
-    reason = '客人還沒綁定 LINE，沒有傳通知';
-  } else {
-    try {
-      push(c['LINE userId'],
-        `${customerName(c) ? customerName(c) + ' 您好，' : ''}您的球拍穿好了 🏸\n\n` +
-        `線種：${r['線種'] || '-'}\n磅數：${r['磅數'] || '-'}\n\n歡迎來${CONFIG.SHOP_NAME}取拍！`);
-      notified = true;
-    } catch (err) {
-      reason = '通知失敗：' + (err.message || err);
-    }
-  }
-  updateRow(t, r, Object.assign({ '狀態': ST.READY }, notified ? { '通知時間': now() } : {}));
+  updateRow(t, r, { '狀態': ST.READY });
   setDone(t, r, true);
-  return { notified, reason };
+  return { notified: false, reason: '已停止通知客人' };
 }
 
 function markDoing(id) {
